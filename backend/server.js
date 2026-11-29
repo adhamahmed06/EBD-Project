@@ -1,0 +1,40 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const connectDB = require('./db');
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+// Health check
+app.get('/api/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
+// --- Use case 1: registration and login ---
+
+
+// --- Use case 2: manage trips ---
+
+
+// --- Use case 3: book a trip ---
+
+
+// --- Use case 4: change or cancel a booking ---
+
+
+// --- Use case 5: reviews ---
+const reviewRoutes = require('./routes/reviewRoutes');
+app.use('/api/reviews', reviewRoutes);
+
+
+// --- Use case 6: wishlist ---
+
+
+connectDB();
+
+app.listen(3000, () => {
+  console.log('API running on http://localhost:3000');
+});
