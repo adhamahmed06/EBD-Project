@@ -22,7 +22,8 @@ const tripRoutes = require('./routes/tripRoutes');
 app.use('/api/trips', tripRoutes);
 
 // --- Use case 3: book a trip ---
-
+const bookingRoutes = require('./routes/bookingRoutes');
+app.use('/api/bookings', bookingRoutes);
 
 // --- Use case 4: change or cancel a booking ---
 
