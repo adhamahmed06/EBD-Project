@@ -14,7 +14,8 @@ app.get('/api/health', (req, res) => {
 });
 
 // --- Use case 1: registration and login ---
-
+const authRoutes = require('./routes/authRoutes');
+app.use('/api/auth', authRoutes);
 
 // --- Use case 2: manage trips ---
 const tripRoutes = require('./routes/tripRoutes');
@@ -29,6 +30,7 @@ app.use('/api/trips', tripRoutes);
 // --- Use case 5: reviews ---
 const reviewRoutes = require('./routes/reviewRoutes');
 app.use('/api/reviews', reviewRoutes);
+
 
 
 // --- Use case 6: wishlist ---
