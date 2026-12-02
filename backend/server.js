@@ -17,7 +17,8 @@ app.get('/api/health', (req, res) => {
 
 
 // --- Use case 2: manage trips ---
-
+const tripRoutes = require('./routes/tripRoutes');
+app.use('/api/trips', tripRoutes);
 
 // --- Use case 3: book a trip ---
 
