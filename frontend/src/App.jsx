@@ -3,8 +3,11 @@ import { useState } from 'react';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import Home from './pages/Home';
+import ManageTrips from './pages/ManageTrips';
+import { getUser } from './api';
 
 function App() {
+    const user = getUser();
   const [page, setPage] = useState(
     localStorage.getItem('token') ? 'home' : 'login'
   );
@@ -45,8 +48,22 @@ function App() {
         </>
       )}
 
-      {page === 'home' && (
-        <Home onLogout={handleLogout} />
+            {page === 'home' && (
+        <>
+          <Home onLogout={handleLogout} />
+          {user && user.role === 'admin' && (
+            <button onClick={() => setPage('trips')} style={{ marginLeft: 30 }}>
+              Manage trips
+            </button>
+          )}
+        </>
+      )}
+
+      {page === 'trips' && (
+        <>
+          <button onClick={() => setPage('home')}>← Back to home</button>
+          <ManageTrips />
+        </>
       )}
     </div>
   );
