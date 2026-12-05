@@ -1,71 +1,87 @@
-
 import { useState } from 'react';
+import { BrowserRouter, Routes, Route, Link, Navigate, useNavigate } from 'react-router-dom';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import Home from './pages/Home';
 import ManageTrips from './pages/ManageTrips';
 import { getUser } from './api';
 
-function App() {
-    const user = getUser();
-  const [page, setPage] = useState(
-    localStorage.getItem('token') ? 'home' : 'login'
-  );
+// Sends anyone who isn't logged in to /login (the brief requires this)
+function Protected({ user, adminOnly, children }) {
+  if (!user) return <Navigate to="/login" />;
+  if (adminOnly && user.role !== 'admin') return <Navigate to="/" />;
+  return children;
+}
 
-  const handleLoginSuccess = () => {
-    setPage('home');
+function AppRoutes({ user, setUser }) {
+  const navigate = useNavigate();
+
+  const handleAuthSuccess = () => {
+    setUser(getUser());
+    navigate('/');
   };
 
   const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    setPage('login');
+    setUser(null);
+    navigate('/login');
   };
 
   return (
     <div style={{ fontFamily: 'Arial', padding: 20 }}>
-      {page === 'login' && (
-        <>
-          <Login onSuccess={handleLoginSuccess} />
-          <p style={{ textAlign: 'center' }}>
-            Don't have an account?{' '}
-            <button onClick={() => setPage('register')}>
-              Register
-            </button>
-          </p>
-        </>
+      {user && (
+        <nav style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 16 }}>
+          <Link to="/">Home</Link>
+          {/* each teammate adds one <Link> for their own page here */}
+          {user.role === 'admin' && <Link to="/admin/trips">Manage trips</Link>}
+        </nav>
       )}
 
-      {page === 'register' && (
-        <>
-          <Register onSuccess={handleLoginSuccess} />
-          <p style={{ textAlign: 'center' }}>
-            Already have an account?{' '}
-            <button onClick={() => setPage('login')}>
-              Login
-            </button>
-          </p>
-        </>
-      )}
-
-            {page === 'home' && (
-        <>
-          <Home onLogout={handleLogout} />
-          {user && user.role === 'admin' && (
-            <button onClick={() => setPage('trips')} style={{ marginLeft: 30 }}>
-              Manage trips
-            </button>
-          )}
-        </>
-      )}
-
-      {page === 'trips' && (
-        <>
-          <button onClick={() => setPage('home')}>← Back to home</button>
-          <ManageTrips />
-        </>
-      )}
+      <Routes>
+        <Route
+          path="/login"
+          element={
+            <>
+              <Login onSuccess={handleAuthSuccess} />
+              <p style={{ textAlign: 'center' }}>
+                Don't have an account? <Link to="/register">Register</Link>
+              </p>
+            </>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <>
+              <Register onSuccess={handleAuthSuccess} />
+              <p style={{ textAlign: 'center' }}>
+                Already have an account? <Link to="/login">Login</Link>
+              </p>
+            </>
+          }
+        />
+        <Route
+          path="/"
+          element={<Protected user={user}><Home onLogout={handleLogout} /></Protected>}
+        />
+        <Route
+          path="/admin/trips"
+          element={<Protected user={user} adminOnly><ManageTrips /></Protected>}
+        />
+        {/* each teammate adds their own <Route> here, e.g. /trips/:id, /bookings, /wishlist */}
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
     </div>
+  );
+}
+
+function App() {
+  const [user, setUser] = useState(getUser());
+  return (
+    <BrowserRouter>
+      <AppRoutes user={user} setUser={setUser} />
+    </BrowserRouter>
   );
 }
 
