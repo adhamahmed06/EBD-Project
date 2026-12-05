@@ -4,6 +4,7 @@ import Register from './pages/Register';
 import Login from './pages/Login';
 import Home from './pages/Home';
 import ManageTrips from './pages/ManageTrips';
+import Wishlist from './pages/Wishlist';
 import { getUser } from './api';
 
 // Sends anyone who isn't logged in to /login (the brief requires this)
@@ -34,6 +35,7 @@ function AppRoutes({ user, setUser }) {
         <nav style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 16 }}>
           <Link to="/">Home</Link>
           {/* each teammate adds one <Link> for their own page here */}
+          <Link to="/wishlist">My wishlist</Link>
           {user.role === 'admin' && <Link to="/admin/trips">Manage trips</Link>}
         </nav>
       )}
@@ -70,6 +72,7 @@ function AppRoutes({ user, setUser }) {
           element={<Protected user={user} adminOnly><ManageTrips /></Protected>}
         />
         {/* each teammate adds their own <Route> here, e.g. /trips/:id, /bookings, /wishlist */}
+        <Route path="/wishlist" element={<Protected user={user}><Wishlist /></Protected>} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </div>
