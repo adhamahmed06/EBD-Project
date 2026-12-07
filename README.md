@@ -6,14 +6,14 @@
 
 ## 1. Team
 
-| Name  | Student ID | Tutorial group | GitHub username |
+| Name | Student ID | Tutorial group | GitHub username |
 |---|---|---|---|
-| [Hady Ayman] | [16001639] | [T09] | [hadyayman288] |
-| [Yehia Elaidy] | [16004902] | [T09] | [yehiaelaidy] |
-| [Adham Youssef] | [16002868] | [T09] | [adhamahmed06] |
-| [Raouf Zidan] | [16007363] | [T09] | [raoufzidan] |
-| [Adham mohamed] | [16004552] | [T09] | [raga2i2007-dev] |
-| [Ziad Hesham] | [16006822] | [T02] | [ziadahmed218] |
+| Hady Ayman | 16001639 | T09 | hadyayman288 |
+| Yehia Elaidy | 16004902 | T09 | yehiaelaidy |
+| Adham Ahmed | 16002868 | T09 | adhamahmed06 |
+| Raouf Zidan | 16007363 | T09 | raoufzidan |
+| Adham Mohamed | 16004552 | T09 | raga2i2007-dev |
+| Ziad Hesham | 16006822 | T02 | ziadahmed218 |
 
 ## 2. The idea
 
@@ -48,12 +48,12 @@ Liberty & Lotus (L&L) is a made-up travel agency website for travelers from anyw
 
 | Member | Use case |
 |---|---|
-| [Adham Ahmed] | 1. Registration and login |
-| [yehia elaidy] | 2. Manage trips (admin) |
-| [Raouf Zidan] | 3. Book a trip |
-| [Adham mohamed] | 4. Change or cancel a booking |
-| [Hady Ayman] | 5. Write a review |
-| [Ziad Hesham] | 6. Save trips to a wishlist |
+| Adham Ahmed | 1. Registration and login |
+| Yehia Elaidy | 2. Manage trips (admin) |
+| Raouf Zidan | 3. Book a trip |
+| Adham Mohamed | 4. Change or cancel a booking |
+| Hady Ayman | 5. Write a review |
+| Ziad Hesham | 6. Save trips to a wishlist |
 
 ## 5. Data model
 
@@ -132,7 +132,8 @@ The API runs on http://localhost:3000.
 |---|---|
 | `MONGODB_URI` | The connection string of your MongoDB Atlas database |
 | `JWT_SECRET` | Any long random text, used to sign login tokens |
-| [Any other variable] | [What it is] |
+
+New accounts are travelers. To test use case 2 (Manage trips), register an account, set its `role` to `admin` in the `users` collection in MongoDB Atlas, then log out and log in again.
 
 ### Front end
 
@@ -142,4 +143,4 @@ npm install
 npm run dev
 ```
 
-The app runs on [the address `npm run dev` prints, e.g. http://localhost:5173].
+The app runs on http://localhost:5173.
