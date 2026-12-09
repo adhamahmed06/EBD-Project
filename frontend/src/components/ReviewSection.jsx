@@ -8,6 +8,7 @@ const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
 // Use case 5: Write a review (also edit and delete; admins can delete any review)
 function ReviewSection({ tripId }) {
   const user = getUser();
+  const myId = user ? user._id || user.id : null;
   const [reviews, setReviews] = useState([]);
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
@@ -81,7 +82,7 @@ function ReviewSection({ tripId }) {
       {reviews.length === 0 && <p className="ll-empty">No reviews yet. Be the first.</p>}
 
       {reviews.map((r) => {
-        const isOwner = user && r.user && r.user._id === user.id;
+        const isOwner = myId && r.user && r.user._id === myId;
         const isAdmin = user && user.role === 'admin';
         return (
           <div key={r._id} className="ll-review-card">

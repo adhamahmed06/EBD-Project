@@ -35,6 +35,8 @@ app.use('/api/reviews', reviewRoutes);
 
 
 // --- Use case 6: wishlist ---
+const wishlistRoutes = require('./routes/wishlistRoutes');
+app.use('/api/wishlist', wishlistRoutes);
 
 
 connectDB();

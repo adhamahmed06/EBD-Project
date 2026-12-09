@@ -6,14 +6,17 @@ const {
   updateTrip,
   deleteTrip,
 } = require('../controllers/tripController');
-const { protect } = require('../middleware/auth');
+const { protect, adminOnly } = require('../middleware/auth');
 
 const router = express.Router();
 
+// anyone can read trips
 router.get('/', getTrips);
 router.get('/:id', getTripById);
-router.post('/', protect, createTrip);
-router.put('/:id', protect, updateTrip);
-router.delete('/:id', protect, deleteTrip);
+
+// only admins can create, edit or delete trips
+router.post('/', protect, adminOnly, createTrip);
+router.put('/:id', protect, adminOnly, updateTrip);
+router.delete('/:id', protect, adminOnly, deleteTrip);
 
 module.exports = router;

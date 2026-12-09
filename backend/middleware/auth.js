@@ -23,5 +23,11 @@ const protect = async (req, res, next) => {
     res.status(401).json({ message: 'Not authorized, invalid token' });
   }
 };
-
-module.exports = { protect };
+// Only lets admins through; use it after protect
+const adminOnly = (req, res, next) => {
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({ message: 'Admins only' });
+  }
+  next();
+};
+module.exports = { protect, adminOnly };
