@@ -1,8 +1,8 @@
-
 import { useState } from 'react';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import Home from './pages/Home';
+import BookTrip from './pages/BookTrip';
 
 function App() {
   const [page, setPage] = useState(
@@ -46,7 +46,21 @@ function App() {
       )}
 
       {page === 'home' && (
-        <Home onLogout={handleLogout} />
+        <>
+          <div style={{ marginBottom: 16 }}>
+            <button onClick={() => setPage('book')}>
+              Book a Trip
+            </button>
+          </div>
+          <Home onLogout={handleLogout} />
+        </>
+      )}
+
+      {page === 'book' && (
+        <BookTrip
+          onBack={() => setPage('home')}
+          onLogout={handleLogout}
+        />
       )}
     </div>
   );
