@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api } from '../api';
+import ReviewSection from '../components/ReviewSection';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -106,7 +107,8 @@ function BookTrip() {
             </p>
           ))}
 
-          {/* PLACE FOR HADY'S ReviewSection (added next) */}
+          {/* Use case 5 (Hady): reviews for this trip */}
+          <ReviewSection tripId={trip._id} />
 
           <div style={{ ...box, marginTop: 24 }}>
             <h4 style={{ marginTop: 0 }}>Your booking</h4>
