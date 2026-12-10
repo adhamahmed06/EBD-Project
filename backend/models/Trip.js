@@ -9,11 +9,18 @@ const tripSchema = new mongoose.Schema({
     title: String,
     description: String,
   }],
-  tiers: [{ type: String, enum: ['standard', 'deluxe', 'luxury'] }],
-  departureRegions: [{
-    type: String,
-    enum: ['Northeast', 'Southeast', 'Midwest', 'Southwest', 'West Coast'],
-  }],
+  // a trip with no tier or no region could never be booked, so at least one of each
+  tiers: {
+    type: [{ type: String, enum: ['standard', 'deluxe', 'luxury'] }],
+    validate: { validator: (v) => v.length > 0, message: 'Choose at least one tier' },
+  },
+  departureRegions: {
+    type: [{
+      type: String,
+      enum: ['Northeast', 'Southeast', 'Midwest', 'Southwest', 'West Coast'],
+    }],
+    validate: { validator: (v) => v.length > 0, message: 'Choose at least one departure region' },
+  },
   active: { type: Boolean, default: true },
 });
 
