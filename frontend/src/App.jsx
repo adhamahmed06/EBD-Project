@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { BrowserRouter, Routes, Route, Link, Navigate, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, NavLink, Navigate, useNavigate } from 'react-router-dom';
+import Logo from './components/Logo';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import Home from './pages/Home';
@@ -34,66 +35,84 @@ function AppRoutes({ user, setUser }) {
   };
 
   return (
-    <div style={{ fontFamily: 'Arial', padding: 20 }}>
-      {user && (
-        <nav style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 16 }}>
-          <Link to="/">Home</Link>
-          {/* each teammate adds one <Link> for their own page here */}
-          <Link to="/trips">Book a trip</Link>
-          <Link to="/bookings">My bookings</Link>
-          <Link to="/wishlist">My wishlist</Link>
-          {user.role === 'admin' && <Link to="/admin/trips">Manage trips</Link>}
-          {user.role === 'admin' && <Link to="/admin/bookings">All bookings</Link>}
-          <span style={{ marginLeft: 'auto' }}>
-            {user.name}{' '}
-            <button onClick={handleLogout}>Logout</button>
-          </span>
-        </nav>
-      )}
+    <>
+      <header className="ll-header">
+        <div className="ll-header-inner">
+          <Link to="/" className="ll-brand">
+            <Logo size={40} />
+            Liberty &amp; Lotus
+          </Link>
 
-      <Routes>
-        <Route
-          path="/login"
-          element={
-            <>
-              <Login onSuccess={handleAuthSuccess} />
-              <p style={{ textAlign: 'center' }}>
-                Don't have an account? <Link to="/register">Register</Link>
-              </p>
-            </>
-          }
-        />
-        <Route
-          path="/register"
-          element={
-            <>
-              <Register onSuccess={handleAuthSuccess} />
-              <p style={{ textAlign: 'center' }}>
-                Already have an account? <Link to="/login">Login</Link>
-              </p>
-            </>
-          }
-        />
-        <Route
-          path="/"
-          element={<Protected user={user}><Home onLogout={handleLogout} /></Protected>}
-        />
-        <Route
-          path="/admin/trips"
-          element={<Protected user={user} adminOnly><ManageTrips /></Protected>}
-        />
-        <Route
-          path="/admin/bookings"
-          element={<Protected user={user} adminOnly><AdminBookings /></Protected>}
-        />
-        {/* each teammate adds their own <Route> here, e.g. /trips/:id, /bookings, /wishlist */}
-        <Route path="/trips" element={<Protected user={user}><TripList /></Protected>} />
-        <Route path="/trips/:id" element={<Protected user={user}><BookTrip /></Protected>} />
-        <Route path="/bookings" element={<Protected user={user}><MyBookings /></Protected>} />
-        <Route path="/wishlist" element={<Protected user={user}><Wishlist /></Protected>} />
-        <Route path="*" element={<Navigate to="/" />} />
-      </Routes>
-    </div>
+          {user && (
+            <nav className="ll-nav">
+              <NavLink to="/" end>Home</NavLink>
+              {/* each teammate adds one <NavLink> for their own page here */}
+              <NavLink to="/trips">Book a trip</NavLink>
+              <NavLink to="/bookings">My bookings</NavLink>
+              <NavLink to="/wishlist">My wishlist</NavLink>
+              {user.role === 'admin' && <NavLink to="/admin/trips">Manage trips</NavLink>}
+              {user.role === 'admin' && <NavLink to="/admin/bookings">All bookings</NavLink>}
+            </nav>
+          )}
+
+          {user && (
+            <div className="ll-user">
+              <span>{user.name}</span>
+              <button className="ll-btn ll-btn-header" onClick={handleLogout}>Logout</button>
+            </div>
+          )}
+        </div>
+      </header>
+
+      <main className="ll-main">
+        <Routes>
+          <Route
+            path="/login"
+            element={
+              <div className="ll-auth">
+                <Login onSuccess={handleAuthSuccess} />
+                <p>
+                  Don't have an account? <Link to="/register">Register</Link>
+                </p>
+              </div>
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              <div className="ll-auth">
+                <Register onSuccess={handleAuthSuccess} />
+                <p>
+                  Already have an account? <Link to="/login">Login</Link>
+                </p>
+              </div>
+            }
+          />
+          <Route
+            path="/"
+            element={<Protected user={user}><Home /></Protected>}
+          />
+          <Route
+            path="/admin/trips"
+            element={<Protected user={user} adminOnly><ManageTrips /></Protected>}
+          />
+          <Route
+            path="/admin/bookings"
+            element={<Protected user={user} adminOnly><AdminBookings /></Protected>}
+          />
+          {/* each teammate adds their own <Route> here, e.g. /trips/:id, /bookings, /wishlist */}
+          <Route path="/trips" element={<Protected user={user}><TripList /></Protected>} />
+          <Route path="/trips/:id" element={<Protected user={user}><BookTrip /></Protected>} />
+          <Route path="/bookings" element={<Protected user={user}><MyBookings /></Protected>} />
+          <Route path="/wishlist" element={<Protected user={user}><Wishlist /></Protected>} />
+          <Route path="*" element={<Navigate to="/" />} />
+        </Routes>
+      </main>
+
+      <footer className="ll-footer">
+        Liberty &amp; Lotus · from the land of liberty to the land of the lotus
+      </footer>
+    </>
   );
 }
 

@@ -1,71 +1,50 @@
 import { Link } from 'react-router-dom';
 import { getUser } from '../api';
+import Logo from '../components/Logo';
 
-const card = {
-  display: 'block',
-  border: '1px solid #ccc',
-  borderRadius: 6,
-  padding: 16,
-  textDecoration: 'none',
-  color: 'inherit',
-};
-
-function Home({ onLogout }) {
+function Home() {
   const user = getUser();
 
   return (
-    <div style={{ padding: 30 }}>
-      <header>
-        <h1>Liberty & Lotus</h1>
-        <p>Welcome, {user ? user.name : 'Traveler'}!</p>
-      </header>
+    <div>
+      <section className="ll-hero">
+        <Logo size={96} />
+        <div>
+          <h1>Welcome, {user ? user.name : 'Traveler'}!</h1>
+          <p className="ll-hero-tagline">From the land of liberty to the land of the lotus.</p>
+          <p>
+            Ten-day journeys from anywhere in America to the pyramids, the Nile and
+            Alexandria. Pick a trip, choose your comfort tier and fly from your own region.
+          </p>
+        </div>
+      </section>
 
-      <h2>Your Egypt Adventure Starts Here!</h2>
-
-      <p>
-        Discover the beauty and history of Egypt with Liberty & Lotus.
-      </p>
-
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
-          gap: 12,
-          margin: '24px 0',
-        }}
-      >
-        <Link to="/trips" style={card}>
+      <div className="ll-feature-grid">
+        <Link to="/trips" className="ll-card ll-feature">
           <b>Book a trip</b>
           <p>Browse our Egypt trips, read reviews and book your spot.</p>
         </Link>
-        <Link to="/bookings" style={card}>
+        <Link to="/bookings" className="ll-card ll-feature ll-card-nile">
           <b>My bookings</b>
           <p>See your bookings, change them or cancel them.</p>
         </Link>
-        <Link to="/wishlist" style={card}>
+        <Link to="/wishlist" className="ll-card ll-feature">
           <b>My wishlist</b>
           <p>The trips you saved with a heart.</p>
         </Link>
         {user?.role === 'admin' && (
           <>
-            <Link to="/admin/trips" style={card}>
+            <Link to="/admin/trips" className="ll-card ll-feature ll-card-nile">
               <b>Manage trips</b>
               <p>Create, edit or delete trips.</p>
             </Link>
-            <Link to="/admin/bookings" style={card}>
+            <Link to="/admin/bookings" className="ll-card ll-feature">
               <b>All bookings</b>
               <p>See every booking and confirm pending ones.</p>
             </Link>
           </>
         )}
       </div>
-
-      <button
-        onClick={onLogout}
-        style={{ padding: '8px 16px' }}
-      >
-        Logout
-      </button>
     </div>
   );
 }

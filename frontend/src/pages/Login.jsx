@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { api } from '../api';
 
@@ -27,37 +26,32 @@ function Login({ onSuccess }) {
     }
   };
 
-  const inputStyle = {
-    display: 'block',
-    width: '100%',
-    padding: 8,
-    marginBottom: 12
-  };
-
   return (
-    <div style={{ maxWidth: 360, margin: '40px auto' }}>
-      <h2>Welcome Back!</h2>
+    <div className="ll-card">
+      <h2>Welcome back!</h2>
 
       <form onSubmit={handleSubmit}>
         <input
-          style={inputStyle}
+          className="ll-field"
           type="email"
           placeholder="Email"
+          required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
         <input
-          style={inputStyle}
+          className="ll-field"
           type="password"
           placeholder="Password"
+          required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
 
-        {error && <p style={{ color: 'red' }}>{error}</p>}
+        {error && <p className="ll-error">{error}</p>}
 
-        <button type="submit" style={{ padding: '8px 16px' }}>
+        <button type="submit" className="ll-btn ll-btn-primary">
           Login
         </button>
       </form>

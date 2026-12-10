@@ -67,32 +67,29 @@ function BookTrip() {
     }
   };
 
-  const box = { border: '1px solid #ccc', borderRadius: 6, padding: 16, marginBottom: 12 };
-  const label = { display: 'block', marginTop: 12, marginBottom: 4, fontWeight: 'bold' };
-  const field = { padding: 8, width: '100%', maxWidth: 320 };
-
   return (
-    <div style={{ maxWidth: 640, margin: '0 auto' }}>
-      <Link to="/trips">Back to trips</Link>
+    <div className="ll-page">
+      <Link to="/trips">← Back to trips</Link>
 
-      {loading && <p>Loading trip...</p>}
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
+      {loading && <p className="ll-empty">Loading trip...</p>}
+      {error && <p className="ll-error">{error}</p>}
 
       {/* Confirmation */}
       {booking && (
-        <div style={box}>
-          <h3 style={{ marginTop: 0 }}>Booking received</h3>
+        <div className="ll-card ll-card-nile" style={{ marginTop: 16 }}>
+          <h3>Booking received</h3>
           <p>
-            Status: <strong>{booking.status}</strong>
+            Status: <span className={`ll-status ll-status-${booking.status}`}>{booking.status}</span>
           </p>
           <p>Trip: {booking.trip.title}</p>
           <p>Tier: {booking.tier}</p>
           <p>Travelers: {booking.travelers}</p>
           <p>Departure region: {booking.departureRegion}</p>
           <p>Preferred month: {booking.preferredMonth}</p>
-          <Link to="/trips">Book another trip</Link>
-          {' · '}
-          <Link to="/bookings">My bookings</Link>
+          <div className="ll-actions">
+            <Link to="/bookings" className="ll-btn ll-btn-primary">My bookings</Link>
+            <Link to="/trips" className="ll-btn">Book another trip</Link>
+          </div>
         </div>
       )}
 
@@ -104,31 +101,39 @@ function BookTrip() {
         <div>
           <h2>{trip.title}</h2>
           <p>{trip.summary}</p>
+          <div className="ll-tags">
+            <span className="ll-tag ll-tag-gold">{trip.durationDays} days</span>
+            {trip.departureRegions.map((r) => (
+              <span key={r} className="ll-tag">from {r}</span>
+            ))}
+          </div>
 
           <h4>Itinerary</h4>
-          {trip.itinerary.map((item) => (
-            <p key={item.day} style={{ margin: '4px 0' }}>
-              <strong>Day {item.day}: {item.title}.</strong> {item.description}
-            </p>
-          ))}
+          <ul className="ll-itinerary">
+            {trip.itinerary.map((item) => (
+              <li key={item.day}>
+                <strong>Day {item.day}: {item.title}.</strong> {item.description}
+              </li>
+            ))}
+          </ul>
 
           {/* Use case 5 (Hady): reviews for this trip */}
           <ReviewSection tripId={trip._id} />
 
-          <div style={{ ...box, marginTop: 24 }}>
-            <h4 style={{ marginTop: 0 }}>Your booking</h4>
+          <div className="ll-card ll-card-nile">
+            <h3>Your booking</h3>
 
-            <label style={label}>Tier</label>
-            <select style={field} value={tier} onChange={(e) => setTier(e.target.value)}>
+            <label className="ll-label">Tier</label>
+            <select className="ll-field" value={tier} onChange={(e) => setTier(e.target.value)}>
               <option value="">Choose a tier</option>
               {trip.tiers.map((t) => (
                 <option key={t} value={t}>{t}</option>
               ))}
             </select>
 
-            <label style={label}>Number of travelers (1 to 12)</label>
+            <label className="ll-label">Number of travelers (1 to 12)</label>
             <input
-              style={field}
+              className="ll-field"
               type="number"
               min="1"
               max="12"
@@ -136,9 +141,9 @@ function BookTrip() {
               onChange={(e) => setTravelers(e.target.value)}
             />
 
-            <label style={label}>Departure region</label>
+            <label className="ll-label">Departure region</label>
             <select
-              style={field}
+              className="ll-field"
               value={departureRegion}
               onChange={(e) => setDepartureRegion(e.target.value)}
             >
@@ -148,9 +153,9 @@ function BookTrip() {
               ))}
             </select>
 
-            <label style={label}>Preferred month</label>
+            <label className="ll-label">Preferred month</label>
             <select
-              style={field}
+              className="ll-field"
               value={preferredMonth}
               onChange={(e) => setPreferredMonth(e.target.value)}
             >
@@ -161,11 +166,17 @@ function BookTrip() {
             </select>
 
             {!trip.active && (
-              <p style={{ color: 'crimson' }}>This trip is not available for booking right now.</p>
+              <p className="ll-error" style={{ marginTop: 12 }}>
+                This trip is not available for booking right now.
+              </p>
             )}
 
-            <div style={{ marginTop: 16 }}>
-              <button onClick={confirmBooking} disabled={submitting || !trip.active}>
+            <div className="ll-actions">
+              <button
+                className="ll-btn ll-btn-primary"
+                onClick={confirmBooking}
+                disabled={submitting || !trip.active}
+              >
                 {submitting ? 'Booking...' : 'Confirm booking'}
               </button>
             </div>

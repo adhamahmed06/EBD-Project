@@ -1,9 +1,8 @@
-.ll-reviews {
-  --ll-navy: #14213d;
-  --ll-gold: #d4a73a;
+/* Use case 5 (Hady): the reviews block on the trip page.
+   Colours, buttons, .ll-error and .ll-empty come from index.css. */
 
-  max-width: 640px;
-  margin: 24px auto;
+.ll-reviews {
+  margin: 28px 0;
   text-align: left;
 }
 
@@ -24,7 +23,7 @@
 
 .ll-summary {
   font-size: 0.95rem;
-  opacity: 0.85;
+  color: var(--ll-muted);
 }
 
 .ll-stars {
@@ -33,12 +32,12 @@
 }
 
 .ll-review-card {
-  border: 1px solid rgba(127, 127, 127, 0.3);
+  background: var(--ll-papyrus);
+  border: 1px solid var(--ll-border);
   border-left: 4px solid var(--ll-gold);
-  border-radius: 12px;
+  border-radius: var(--ll-radius);
   padding: 14px 16px;
   margin-bottom: 12px;
-  background: rgba(127, 127, 127, 0.06);
 }
 
 .ll-review-top {
@@ -50,11 +49,12 @@
 
 .ll-review-author {
   font-weight: 600;
+  color: var(--ll-navy);
 }
 
 .ll-review-date {
   font-size: 0.8rem;
-  opacity: 0.65;
+  color: var(--ll-muted);
 }
 
 .ll-review-comment {
@@ -67,39 +67,15 @@
   gap: 8px;
 }
 
-.ll-btn {
-  border-radius: 8px;
-  border: 1px solid rgba(127, 127, 127, 0.45);
-  padding: 6px 14px;
-  cursor: pointer;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-}
-
-.ll-btn:hover {
-  border-color: var(--ll-gold);
-}
-
-.ll-btn-primary {
-  background: var(--ll-navy);
-  border-color: var(--ll-gold);
-  color: #fff;
-}
-
-.ll-btn-danger {
-  color: #c0392b;
-  border-color: #c0392b;
-}
-
 .ll-form {
   display: grid;
   gap: 10px;
   margin-top: 20px;
   padding: 16px;
-  border: 1px solid rgba(127, 127, 127, 0.3);
+  background: var(--ll-papyrus);
+  border: 1px solid var(--ll-border);
   border-top: 4px solid var(--ll-navy);
-  border-radius: 12px;
+  border-radius: var(--ll-radius);
 }
 
 .ll-form h4 {
@@ -108,17 +84,18 @@
 
 .ll-form label {
   font-size: 0.85rem;
-  opacity: 0.8;
+  font-weight: 600;
+  color: var(--ll-navy);
 }
 
 .ll-form select,
 .ll-form textarea {
   padding: 8px 10px;
   border-radius: 8px;
-  border: 1px solid rgba(127, 127, 127, 0.45);
+  border: 1px solid var(--ll-border);
   font: inherit;
-  background: transparent;
-  color: inherit;
+  background: #fff;
+  color: var(--ll-ink);
 }
 
 .ll-form select:focus,
@@ -130,16 +107,4 @@
 .ll-form textarea {
   min-height: 90px;
   resize: vertical;
-}
-
-.ll-error {
-  color: #c0392b;
-  background: rgba(192, 57, 43, 0.1);
-  border-radius: 8px;
-  padding: 8px 12px;
-  margin: 0 0 12px;
-}
-
-.ll-empty {
-  opacity: 0.7;
 }

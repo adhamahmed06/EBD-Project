@@ -1,111 +1,450 @@
+/* Liberty & Lotus: one look for the whole site.
+   Navy and the star stand for America (liberty), gold and the lotus for Egypt,
+   the teal is the Nile that connects the two in our trips. */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --ll-navy: #14213d;       /* liberty: the American night sky */
+  --ll-navy-soft: #24345c;
+  --ll-gold: #d4a73a;       /* pharaoh gold */
+  --ll-gold-soft: #f3e3b5;
+  --ll-nile: #2a7f8f;       /* the Nile and its blue lotus */
+  --ll-nile-soft: #d8eef0;
+  --ll-lotus: #c8577a;      /* lotus pink, also the wishlist heart */
+  --ll-red: #b23a3a;        /* liberty red, used for danger */
+  --ll-sand: #f6efe0;       /* page background: desert sand */
+  --ll-papyrus: #fffbf2;    /* cards: papyrus */
+  --ll-ink: #1d2233;
+  --ll-muted: #6b6658;
+  --ll-border: #e4d9c0;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --ll-serif: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  --ll-sans: system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  --ll-radius: 12px;
+  --ll-shadow: 0 2px 10px rgba(20, 33, 61, 0.08);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  font: 16px/1.55 var(--ll-sans);
+  color: var(--ll-ink);
+  background: var(--ll-sand);
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  min-height: 100vh;
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h1, h2, h3, h4 {
+  font-family: var(--ll-serif);
+  color: var(--ll-navy);
+  line-height: 1.25;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
+  font-size: 1.8rem;
+  margin: 8px 0 20px;
+}
+
+a {
+  color: var(--ll-nile);
+}
+
+a:hover {
+  color: var(--ll-navy);
+}
+
+/* ---------- header ---------- */
+
+.ll-header {
+  background: var(--ll-navy);
+  border-bottom: 4px solid var(--ll-gold);
+  color: #fff;
+}
+
+.ll-header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.ll-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ll-gold);
+  font-family: var(--ll-serif);
+  font-size: 1.35rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.ll-brand:hover {
+  color: var(--ll-gold);
+}
+
+.ll-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ll-nav a {
+  color: #e9e4d6;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.ll-nav a:hover {
+  color: #fff;
+  background: var(--ll-navy-soft);
+}
+
+.ll-nav a.active {
+  color: var(--ll-navy);
+  background: var(--ll-gold);
+}
+
+.ll-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e9e4d6;
+}
+
+/* ---------- layout ---------- */
+
+.ll-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+.ll-page {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.ll-footer {
+  text-align: center;
+  padding: 18px 20px;
+  color: var(--ll-muted);
+  font-family: var(--ll-serif);
+  font-style: italic;
+  border-top: 1px solid var(--ll-border);
+}
+
+/* ---------- cards ---------- */
+
+.ll-card {
+  background: var(--ll-papyrus);
+  border: 1px solid var(--ll-border);
+  border-left: 4px solid var(--ll-gold);
+  border-radius: var(--ll-radius);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--ll-shadow);
+}
+
+.ll-card h3 {
+  margin: 0 0 6px;
+}
+
+.ll-card p {
+  margin: 6px 0;
+}
+
+.ll-card-nile {
+  border-left-color: var(--ll-nile);
+}
+
+.ll-faded {
+  opacity: 0.6;
+}
+
+.ll-meta {
+  color: var(--ll-muted);
+  font-size: 0.92rem;
+}
+
+.ll-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.ll-tag {
+  background: var(--ll-nile-soft);
+  color: var(--ll-navy);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.85rem;
+}
+
+.ll-tag-gold {
+  background: var(--ll-gold-soft);
+}
+
+/* ---------- buttons ---------- */
+
+.ll-btn {
+  display: inline-block;
+  border-radius: 8px;
+  border: 1px solid var(--ll-border);
+  padding: 7px 16px;
+  cursor: pointer;
+  background: #fff;
+  color: var(--ll-navy);
+  font: inherit;
+  text-decoration: none;
+}
+
+.ll-btn:hover {
+  border-color: var(--ll-gold);
+}
+
+.ll-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ll-btn-primary {
+  background: var(--ll-navy);
+  border-color: var(--ll-gold);
+  color: #fff;
+}
+
+.ll-btn-primary:hover {
+  background: var(--ll-navy-soft);
+  color: #fff;
+}
+
+.ll-btn-gold {
+  background: var(--ll-gold);
+  border-color: var(--ll-gold);
+  color: var(--ll-navy);
+}
+
+.ll-btn-danger {
+  color: var(--ll-red);
+  border-color: var(--ll-red);
+}
+
+.ll-btn-header {
+  background: transparent;
+  border-color: var(--ll-gold);
+  color: var(--ll-gold);
+  padding: 4px 12px;
+}
+
+.ll-btn-header:hover {
+  background: var(--ll-gold);
+  color: var(--ll-navy);
+}
+
+.ll-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ll-heart {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--ll-lotus);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 6px 0 0;
+  vertical-align: middle;
+}
+
+/* ---------- forms ---------- */
+
+.ll-label {
+  display: block;
+  margin: 14px 0 4px;
+  font-weight: 600;
+  color: var(--ll-navy);
+  font-size: 0.92rem;
+}
+
+.ll-field {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--ll-border);
+  background: #fff;
+  color: var(--ll-ink);
+  font: inherit;
+}
+
+.ll-field-full {
+  max-width: none;
+}
+
+textarea.ll-field {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.ll-field:focus {
+  outline: 2px solid var(--ll-gold);
+  outline-offset: 1px;
+}
+
+.ll-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.ll-auth {
+  max-width: 400px;
+  margin: 24px auto;
+  text-align: center;
+}
+
+.ll-auth form {
+  text-align: left;
+}
+
+.ll-auth .ll-field {
+  max-width: none;
+  margin-bottom: 12px;
+}
+
+/* ---------- messages and status ---------- */
+
+.ll-error {
+  color: var(--ll-red);
+  background: rgba(178, 58, 58, 0.1);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+}
+
+.ll-empty {
+  color: var(--ll-muted);
+}
+
+.ll-status {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.ll-status-pending {
+  background: var(--ll-gold-soft);
+  color: #7a5a0c;
+}
+
+.ll-status-confirmed {
+  background: var(--ll-nile-soft);
+  color: #1c5862;
+}
+
+.ll-status-cancelled {
+  background: rgba(178, 58, 58, 0.12);
+  color: var(--ll-red);
+}
+
+/* ---------- home ---------- */
+
+.ll-hero {
+  background: linear-gradient(135deg, var(--ll-navy) 0%, var(--ll-navy-soft) 45%, var(--ll-nile) 100%);
+  color: #fff;
+  border-radius: var(--ll-radius);
+  border-bottom: 4px solid var(--ll-gold);
+  padding: 32px 28px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.ll-hero h1 {
+  color: var(--ll-gold);
   margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+  font-size: 2.2rem;
 }
-p {
+
+.ll-hero p {
+  margin: 6px 0;
+  max-width: 560px;
+}
+
+.ll-hero-tagline {
+  font-family: var(--ll-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ll-gold-soft);
+}
+
+.ll-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.ll-feature {
+  display: block;
+  text-decoration: none;
+  color: inherit;
   margin: 0;
+  transition: transform 0.15s, border-color 0.15s;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.ll-feature:hover {
+  color: inherit;
+  transform: translateY(-2px);
+  border-color: var(--ll-gold);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.ll-feature b {
+  font-family: var(--ll-serif);
+  color: var(--ll-navy);
+  font-size: 1.1rem;
+}
+
+/* ---------- trip page ---------- */
+
+.ll-itinerary {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  border-left: 2px solid var(--ll-gold);
+}
+
+.ll-itinerary li {
+  padding: 4px 0 8px 14px;
+}
+
+.ll-itinerary strong {
+  color: var(--ll-navy);
 }

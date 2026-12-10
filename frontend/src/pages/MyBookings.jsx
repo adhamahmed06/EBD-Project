@@ -69,19 +69,14 @@ function MyBookings() {
     }
   };
 
-  const box = { border: '1px solid #ccc', borderRadius: 6, padding: 16, marginBottom: 12 };
-  const label = { display: 'block', marginTop: 12, marginBottom: 4, fontWeight: 'bold' };
-  const field = { padding: 8, width: '100%', maxWidth: 320 };
-  const statusColor = { pending: '#b8860b', confirmed: 'green', cancelled: 'crimson' };
-
   return (
-    <div style={{ maxWidth: 640, margin: '0 auto' }}>
+    <div className="ll-page">
       <h2>My bookings</h2>
 
-      {loading && <p>Loading bookings...</p>}
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
+      {loading && <p className="ll-empty">Loading bookings...</p>}
+      {error && <p className="ll-error">{error}</p>}
       {!loading && bookings.length === 0 && (
-        <p>
+        <p className="ll-empty">
           You have no bookings yet. <Link to="/trips">Book a trip</Link>
         </p>
       )}
@@ -93,24 +88,37 @@ function MyBookings() {
         const tiers = booking.trip?.tiers?.length ? booking.trip.tiers : ['standard', 'deluxe', 'luxury'];
 
         return (
-          <div key={booking._id} style={{ ...box, opacity: cancelled ? 0.6 : 1 }}>
-            <h3 style={{ marginTop: 0 }}>{booking.trip?.title || 'Trip no longer available'}</h3>
+          <div key={booking._id} className={`ll-card${cancelled ? ' ll-faded' : ''}`}>
+            <h3>
+              {booking.trip ? (
+                <Link to={`/trips/${booking.trip._id}`}>{booking.trip.title}</Link>
+              ) : (
+                'Trip no longer available'
+              )}
+            </h3>
             <p>
-              Status:{' '}
-              <strong style={{ color: statusColor[booking.status] }}>{booking.status}</strong>
+              <span className={`ll-status ll-status-${booking.status}`}>{booking.status}</span>
             </p>
 
             {!editing && (
               <>
-                <p>Tier: {booking.tier}</p>
-                <p>Travelers: {booking.travelers}</p>
-                <p>Departure region: {booking.departureRegion}</p>
-                <p>Preferred month: {booking.preferredMonth}</p>
+                <div className="ll-tags">
+                  <span className="ll-tag ll-tag-gold">{booking.tier}</span>
+                  <span className="ll-tag">
+                    {booking.travelers} {booking.travelers === 1 ? 'traveler' : 'travelers'}
+                  </span>
+                  <span className="ll-tag">from {booking.departureRegion}</span>
+                  <span className="ll-tag">{booking.preferredMonth}</span>
+                </div>
 
                 {!cancelled && (
-                  <div style={{ display: 'flex', gap: 8 }}>
-                    <button onClick={() => startEdit(booking)}>Change booking</button>
-                    <button onClick={() => cancelBooking(booking)}>Cancel booking</button>
+                  <div className="ll-actions">
+                    <button className="ll-btn ll-btn-primary" onClick={() => startEdit(booking)}>
+                      Change booking
+                    </button>
+                    <button className="ll-btn ll-btn-danger" onClick={() => cancelBooking(booking)}>
+                      Cancel booking
+                    </button>
                   </div>
                 )}
               </>
@@ -118,9 +126,9 @@ function MyBookings() {
 
             {editing && (
               <div>
-                <label style={label}>Tier</label>
+                <label className="ll-label">Tier</label>
                 <select
-                  style={field}
+                  className="ll-field"
                   value={form.tier}
                   onChange={(e) => setForm({ ...form, tier: e.target.value })}
                 >
@@ -129,9 +137,9 @@ function MyBookings() {
                   ))}
                 </select>
 
-                <label style={label}>Number of travelers (1 to 12)</label>
+                <label className="ll-label">Number of travelers (1 to 12)</label>
                 <input
-                  style={field}
+                  className="ll-field"
                   type="number"
                   min="1"
                   max="12"
@@ -139,9 +147,9 @@ function MyBookings() {
                   onChange={(e) => setForm({ ...form, travelers: e.target.value })}
                 />
 
-                <label style={label}>Preferred month</label>
+                <label className="ll-label">Preferred month</label>
                 <select
-                  style={field}
+                  className="ll-field"
                   value={form.preferredMonth}
                   onChange={(e) => setForm({ ...form, preferredMonth: e.target.value })}
                 >
@@ -150,13 +158,16 @@ function MyBookings() {
                   ))}
                 </select>
 
-                <p style={{ color: '#666' }}>Departure region: {booking.departureRegion}</p>
+                <p className="ll-meta">Departure region: {booking.departureRegion}</p>
+                {booking.status === 'confirmed' && (
+                  <p className="ll-meta">Changing a confirmed booking sends it back to pending.</p>
+                )}
 
-                <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
-                  <button onClick={saveEdit} disabled={saving}>
+                <div className="ll-actions">
+                  <button className="ll-btn ll-btn-primary" onClick={saveEdit} disabled={saving}>
                     {saving ? 'Saving...' : 'Save changes'}
                   </button>
-                  <button onClick={() => setEditingId(null)} disabled={saving}>
+                  <button className="ll-btn" onClick={() => setEditingId(null)} disabled={saving}>
                     Back
                   </button>
                 </div>

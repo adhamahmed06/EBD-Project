@@ -1,6 +1,7 @@
 // One helper for every call to the back end.
 // It adds the login token (if there is one) and throws an Error with the server's message.
-const API = 'http://localhost:3000/api';
+// Set VITE_API_URL in frontend/.env to use another server (see .env.example)
+const API = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 
 export async function api(path, method = 'GET', body) {
   const token = localStorage.getItem('token');

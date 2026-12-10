@@ -67,6 +67,10 @@ function ManageTrips() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    if (tiers.length === 0 || departureRegions.length === 0) {
+      setError('Choose at least one tier and one departure region, or nobody can book this trip.');
+      return;
+    }
     const trip = { title, summary, durationDays, itinerary, tiers, departureRegions, active };
     try {
       if (editingId) {
@@ -94,7 +98,12 @@ function ManageTrips() {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Delete this trip?')) return;
+    if (
+      !window.confirm(
+        'Delete this trip for good? Its reviews and wishlist entries are removed and its open ' +
+          'bookings are cancelled. To only hide it, edit the trip and untick "Active" instead.'
+      )
+    ) return;
     setError('');
     try {
       await api(`/trips/${id}`, 'DELETE');
@@ -108,81 +117,94 @@ function ManageTrips() {
     return <p>Only admins can manage trips.</p>;
   }
 
-  const inputStyle = { display: 'block', width: '100%', padding: 8, marginBottom: 10 };
-
   return (
-    <div style={{ maxWidth: 700, margin: '30px auto' }}>
+    <div className="ll-page">
       <h2>Manage trips</h2>
 
-      <form onSubmit={handleSubmit} style={{ border: '1px solid #ccc', padding: 16, marginBottom: 24 }}>
+      <form onSubmit={handleSubmit} className="ll-card ll-card-nile">
         <h3>{editingId ? 'Edit trip' : 'New trip'}</h3>
 
-        <input style={inputStyle} placeholder="Title" value={title}
+        <label className="ll-label">Title</label>
+        <input className="ll-field ll-field-full" placeholder="Title" value={title}
           onChange={(e) => setTitle(e.target.value)} />
 
-        <textarea style={inputStyle} placeholder="Summary" value={summary}
+        <label className="ll-label">Summary</label>
+        <textarea className="ll-field ll-field-full" placeholder="Summary" value={summary}
           onChange={(e) => setSummary(e.target.value)} />
 
-        <label>
-          Duration (days):{' '}
-          <input type="number" min="1" value={durationDays}
-            onChange={(e) => setDurationDays(e.target.value)} />
-        </label>
+        <label className="ll-label">Duration (days)</label>
+        <input className="ll-field" style={{ maxWidth: 120 }} type="number" min="1" value={durationDays}
+          onChange={(e) => setDurationDays(e.target.value)} />
 
-        <p><b>Tiers offered</b></p>
-        {TIERS.map((t) => (
-          <label key={t} style={{ marginRight: 12 }}>
-            <input type="checkbox" checked={tiers.includes(t)}
-              onChange={() => toggle(tiers, setTiers, t)} /> {t}
-          </label>
-        ))}
+        <label className="ll-label">Tiers offered</label>
+        <div className="ll-checks">
+          {TIERS.map((t) => (
+            <label key={t}>
+              <input type="checkbox" checked={tiers.includes(t)}
+                onChange={() => toggle(tiers, setTiers, t)} /> {t}
+            </label>
+          ))}
+        </div>
 
-        <p><b>Departure regions</b></p>
-        {REGIONS.map((r) => (
-          <label key={r} style={{ marginRight: 12 }}>
-            <input type="checkbox" checked={departureRegions.includes(r)}
-              onChange={() => toggle(departureRegions, setDepartureRegions, r)} /> {r}
-          </label>
-        ))}
+        <label className="ll-label">Departure regions</label>
+        <div className="ll-checks">
+          {REGIONS.map((r) => (
+            <label key={r}>
+              <input type="checkbox" checked={departureRegions.includes(r)}
+                onChange={() => toggle(departureRegions, setDepartureRegions, r)} /> {r}
+            </label>
+          ))}
+        </div>
 
-        <p><b>Itinerary</b></p>
+        <label className="ll-label">Itinerary</label>
         {itinerary.map((d, i) => (
-          <div key={i} style={{ marginBottom: 8 }}>
-            <input type="number" style={{ width: 60 }} value={d.day}
-              onChange={(e) => changeDay(i, 'day', e.target.value)} />{' '}
-            <input placeholder="Day title" value={d.title}
-              onChange={(e) => changeDay(i, 'title', e.target.value)} />{' '}
-            <input placeholder="Description" style={{ width: 280 }} value={d.description}
-              onChange={(e) => changeDay(i, 'description', e.target.value)} />{' '}
-            <button type="button" onClick={() => removeDay(i)}>Remove</button>
+          <div key={i} className="ll-checks" style={{ marginBottom: 8, alignItems: 'center' }}>
+            <input className="ll-field" type="number" style={{ width: 70 }} value={d.day}
+              onChange={(e) => changeDay(i, 'day', e.target.value)} />
+            <input className="ll-field" style={{ width: 180 }} placeholder="Day title" value={d.title}
+              onChange={(e) => changeDay(i, 'title', e.target.value)} />
+            <input className="ll-field" style={{ flex: 1, minWidth: 200 }} placeholder="Description"
+              value={d.description}
+              onChange={(e) => changeDay(i, 'description', e.target.value)} />
+            <button type="button" className="ll-btn ll-btn-danger" onClick={() => removeDay(i)}>
+              Remove
+            </button>
           </div>
         ))}
-        <button type="button" onClick={addDay}>+ Add day</button>
+        <button type="button" className="ll-btn" onClick={addDay}>+ Add day</button>
 
         <p>
           <label>
             <input type="checkbox" checked={active}
-              onChange={(e) => setActive(e.target.checked)} /> Active
+              onChange={(e) => setActive(e.target.checked)} /> Active (travelers can see and book it)
           </label>
         </p>
 
-        <button type="submit">{editingId ? 'Save changes' : 'Create trip'}</button>{' '}
-        {editingId && <button type="button" onClick={clearForm}>Cancel</button>}
+        {error && <p className="ll-error">{error}</p>}
+
+        <div className="ll-actions">
+          <button type="submit" className="ll-btn ll-btn-primary">
+            {editingId ? 'Save changes' : 'Create trip'}
+          </button>
+          {editingId && <button type="button" className="ll-btn" onClick={clearForm}>Cancel</button>}
+        </div>
       </form>
 
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-
-      <h3>All trips ({trips.length})</h3>
+      <h3 style={{ marginTop: 32 }}>All trips ({trips.length})</h3>
       {trips.map((trip) => (
-        <div key={trip._id} style={{ border: '1px solid #ddd', padding: 12, marginBottom: 10 }}>
-          <b>{trip.title}</b> {!trip.active && <i>(inactive)</i>}
+        <div key={trip._id} className={`ll-card${trip.active ? '' : ' ll-faded'}`}>
+          <h3>{trip.title} {!trip.active && <span className="ll-meta">(inactive)</span>}</h3>
           <p>{trip.summary}</p>
-          <p>
-            {trip.durationDays} days · {trip.itinerary.length} itinerary days ·
-            Tiers: {trip.tiers.join(', ')} · Regions: {trip.departureRegions.join(', ')}
-          </p>
-          <button onClick={() => startEdit(trip)}>Edit</button>{' '}
-          <button onClick={() => handleDelete(trip._id)}>Delete</button>
+          <div className="ll-tags">
+            <span className="ll-tag ll-tag-gold">{trip.durationDays} days</span>
+            <span className="ll-tag ll-tag-gold">{trip.itinerary.length} itinerary days</span>
+            {trip.tiers.map((t) => <span key={t} className="ll-tag">{t}</span>)}
+            {trip.departureRegions.map((r) => <span key={r} className="ll-tag">from {r}</span>)}
+          </div>
+          <div className="ll-actions">
+            <button className="ll-btn ll-btn-primary" onClick={() => startEdit(trip)}>Edit</button>
+            <button className="ll-btn ll-btn-danger" onClick={() => handleDelete(trip._id)}>Delete</button>
+          </div>
         </div>
       ))}
     </div>

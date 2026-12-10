@@ -30,36 +30,45 @@ function Wishlist() {
     }
   };
 
-  const cardStyle = { border: '1px solid #ddd', padding: 12, marginBottom: 10 };
-  const heartStyle = { fontSize: 22, color: 'crimson', background: 'none', border: 'none', cursor: 'pointer' };
-
   return (
-    <div style={{ maxWidth: 700, margin: '30px auto' }}>
+    <div className="ll-page">
       <h2>My wishlist ({saved.length})</h2>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-      {saved.length === 0 && <p>No saved trips yet. Tap a heart below to save one.</p>}
+      {error && <p className="ll-error">{error}</p>}
+      {saved.length === 0 && <p className="ll-empty">No saved trips yet. Tap a heart below to save one.</p>}
 
       {saved.map((trip) => (
-        <div key={trip._id} style={cardStyle}>
-          <Link to={`/trips/${trip._id}`}><b>{trip.title}</b></Link> · {trip.durationDays} days
+        <div key={trip._id} className="ll-card">
+          <h3>
+            <span className="ll-heart">♥</span>
+            <Link to={`/trips/${trip._id}`}>{trip.title}</Link>
+          </h3>
+          <p className="ll-meta">{trip.durationDays} days</p>
           <p>{trip.summary}</p>
-          <button onClick={() => toggleHeart(trip._id)}>Remove from wishlist</button>
+          <div className="ll-actions">
+            <Link to={`/trips/${trip._id}`} className="ll-btn ll-btn-primary">View trip and book</Link>
+            <button className="ll-btn ll-btn-danger" onClick={() => toggleHeart(trip._id)}>
+              Remove from wishlist
+            </button>
+          </div>
         </div>
       ))}
 
-      <h2>Browse trips</h2>
+      <h2 style={{ marginTop: 36 }}>Browse trips</h2>
       {trips
         .filter((trip) => trip.active)
         .map((trip) => (
-          <div key={trip._id} style={cardStyle}>
-            <button
-              style={heartStyle}
-              onClick={() => toggleHeart(trip._id)}
-              title={isSaved(trip._id) ? 'Remove from wishlist' : 'Save to wishlist'}
-            >
-              {isSaved(trip._id) ? '♥' : '♡'}
-            </button>
-            <Link to={`/trips/${trip._id}`}><b>{trip.title}</b></Link> · {trip.durationDays} days
+          <div key={trip._id} className="ll-card ll-card-nile">
+            <h3>
+              <button
+                className="ll-heart"
+                onClick={() => toggleHeart(trip._id)}
+                title={isSaved(trip._id) ? 'Remove from wishlist' : 'Save to wishlist'}
+              >
+                {isSaved(trip._id) ? '♥' : '♡'}
+              </button>
+              <Link to={`/trips/${trip._id}`}>{trip.title}</Link>
+            </h3>
+            <p className="ll-meta">{trip.durationDays} days</p>
             <p>{trip.summary}</p>
           </div>
         ))}

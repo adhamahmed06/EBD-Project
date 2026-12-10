@@ -20,20 +20,19 @@ function Register({ onSuccess }) {
     }
   };
 
-  const inputStyle = { display: 'block', width: '100%', padding: 8, marginBottom: 12 };
-
   return (
-    <div style={{ maxWidth: 360, margin: '40px auto' }}>
+    <div className="ll-card">
       <h2>Create your account</h2>
       <form onSubmit={handleSubmit}>
-        <input style={inputStyle} placeholder="Name" value={name}
+        <input className="ll-field" placeholder="Name" required value={name}
           onChange={(e) => setName(e.target.value)} />
-        <input style={inputStyle} type="email" placeholder="Email" value={email}
+        <input className="ll-field" type="email" placeholder="Email" required value={email}
           onChange={(e) => setEmail(e.target.value)} />
-        <input style={inputStyle} type="password" placeholder="Password" value={password}
+        <input className="ll-field" type="password" placeholder="Password (at least 6 characters)"
+          required minLength={6} value={password}
           onChange={(e) => setPassword(e.target.value)} />
-        {error && <p style={{ color: 'red' }}>{error}</p>}
-        <button type="submit" style={{ padding: '8px 16px' }}>Register</button>
+        {error && <p className="ll-error">{error}</p>}
+        <button type="submit" className="ll-btn ll-btn-primary">Register</button>
       </form>
     </div>
   );

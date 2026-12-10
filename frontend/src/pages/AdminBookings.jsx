@@ -24,30 +24,36 @@ function AdminBookings() {
     }
   };
 
-  const box = { border: '1px solid #ccc', borderRadius: 6, padding: 16, marginBottom: 12 };
-  const statusColor = { pending: '#b8860b', confirmed: 'green', cancelled: 'crimson' };
-
   return (
-    <div style={{ maxWidth: 700, margin: '0 auto' }}>
+    <div className="ll-page">
       <h2>All bookings</h2>
 
-      {loading && <p>Loading bookings...</p>}
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
-      {!loading && bookings.length === 0 && <p>No bookings yet.</p>}
+      {loading && <p className="ll-empty">Loading bookings...</p>}
+      {error && <p className="ll-error">{error}</p>}
+      {!loading && bookings.length === 0 && <p className="ll-empty">No bookings yet.</p>}
 
       {bookings.map((b) => (
-        <div key={b._id} style={box}>
-          <b>{b.trip?.title || 'Deleted trip'}</b>
-          {' · '}
-          {b.user ? `${b.user.name} (${b.user.email})` : 'Deleted user'}
-          <p style={{ margin: '8px 0' }}>
-            {b.tier} · {b.travelers} {b.travelers === 1 ? 'traveler' : 'travelers'} ·{' '}
-            {b.departureRegion} · {b.preferredMonth}
+        <div key={b._id} className={`ll-card${b.status === 'cancelled' ? ' ll-faded' : ''}`}>
+          <h3>{b.trip?.title || 'Deleted trip'}</h3>
+          <p className="ll-meta">
+            {b.user ? `${b.user.name} (${b.user.email})` : 'Deleted user'}
           </p>
-          <p style={{ margin: '8px 0' }}>
-            Status: <strong style={{ color: statusColor[b.status] }}>{b.status}</strong>
+          <div className="ll-tags">
+            <span className="ll-tag ll-tag-gold">{b.tier}</span>
+            <span className="ll-tag">
+              {b.travelers} {b.travelers === 1 ? 'traveler' : 'travelers'}
+            </span>
+            <span className="ll-tag">from {b.departureRegion}</span>
+            <span className="ll-tag">{b.preferredMonth}</span>
+          </div>
+          <p>
+            <span className={`ll-status ll-status-${b.status}`}>{b.status}</span>
           </p>
-          {b.status === 'pending' && <button onClick={() => confirm(b._id)}>Confirm booking</button>}
+          {b.status === 'pending' && (
+            <button className="ll-btn ll-btn-primary" onClick={() => confirm(b._id)}>
+              Confirm booking
+            </button>
+          )}
         </div>
       ))}
     </div>

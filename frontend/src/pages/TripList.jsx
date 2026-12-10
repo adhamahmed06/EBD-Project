@@ -23,22 +23,25 @@ function TripList() {
     loadTrips();
   }, []);
 
-  const box = { border: '1px solid #ccc', borderRadius: 6, padding: 16, marginBottom: 12 };
-
   return (
-    <div style={{ maxWidth: 640, margin: '0 auto' }}>
+    <div className="ll-page">
       <h2>Book a trip</h2>
 
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
-      {loading && <p>Loading trips...</p>}
-      {!loading && trips.length === 0 && !error && <p>No trips are available yet.</p>}
+      {error && <p className="ll-error">{error}</p>}
+      {loading && <p className="ll-empty">Loading trips...</p>}
+      {!loading && trips.length === 0 && !error && <p className="ll-empty">No trips are available yet.</p>}
 
       {trips.map((trip) => (
-        <div key={trip._id} style={box}>
-          <h3 style={{ marginTop: 0 }}>{trip.title}</h3>
+        <div key={trip._id} className="ll-card">
+          <h3>{trip.title}</h3>
           <p>{trip.summary}</p>
-          <p>{trip.durationDays} days</p>
-          <Link to={`/trips/${trip._id}`}>View trip and book</Link>
+          <div className="ll-tags">
+            <span className="ll-tag ll-tag-gold">{trip.durationDays} days</span>
+            {trip.tiers.map((t) => (
+              <span key={t} className="ll-tag">{t}</span>
+            ))}
+          </div>
+          <Link to={`/trips/${trip._id}`} className="ll-btn ll-btn-primary">View trip and book</Link>
         </div>
       ))}
     </div>
