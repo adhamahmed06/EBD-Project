@@ -1,7 +1,7 @@
 // End-to-end test of the whole API: starts the real server on a throwaway
 // in-memory MongoDB (your Atlas database is never touched) and checks every use case.
 // Run it with: npm test
-const { MongoMemoryServer } = require('mongodb-memory-server');
+const { MongoMemoryServer } = require('mongodb-memory-server-core');
 const { MongoClient, ObjectId } = require('mongoose').mongo;
 const { spawn, execFileSync } = require('child_process');
 const path = require('path');
@@ -191,6 +191,14 @@ const call = async (p, method = 'GET', body, token) => {
     await tripsCol.deleteOne({ _id: new ObjectId(t._id) });
     r = await call('/bookings/mine', 'GET', null, a.token);
     check('my bookings still loads after a trip is deleted (trip is null)', r.status === 200 && r.data.some((x) => x.trip === null));
+
+    // --- CORS: our front end on any local port is allowed, other websites are not ---
+    const corsHeader = async (origin) =>
+      (await fetch(API + '/health', { headers: { Origin: origin } })).headers.get('access-control-allow-origin');
+    check('CORS allows the front end on 5173', (await corsHeader('http://localhost:5173')) === 'http://localhost:5173');
+    check('CORS allows the front end on 5174 (5173 busy)', (await corsHeader('http://localhost:5174')) === 'http://localhost:5174');
+    check('CORS allows 127.0.0.1', (await corsHeader('http://127.0.0.1:5173')) === 'http://127.0.0.1:5173');
+    check('CORS blocks other websites', (await corsHeader('http://evil.example')) === null);
 
     // --- invalid token ---
     r = await call('/bookings/mine', 'GET', null, 'garbage');

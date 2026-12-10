@@ -133,9 +133,9 @@ The API runs on http://localhost:3000.
 | `MONGODB_URI` | The connection string of your MongoDB Atlas database |
 | `JWT_SECRET` | Any long random text, used to sign login tokens |
 | `PORT` | Optional. The port of the API, 3000 if not set |
-| `CLIENT_URL` | Optional. The address of the front end allowed to call the API, http://localhost:5173 if not set |
+| `CLIENT_URL` | Optional. Only needed when the front end runs somewhere other than this computer: its address, allowed to call the API. Any `localhost` port is always allowed |
 
-To check the whole API, run `npm test`. It starts the server on a throwaway in-memory database, so your Atlas data is never touched. The first run downloads a MongoDB server of a few hundred MB, once, so it takes a few minutes; later runs take seconds.
+To check the whole API, run `npm test`. It starts the server on a throwaway in-memory database, so your Atlas data is never touched. The first `npm test` downloads a MongoDB server of a few hundred MB, once, so it takes a few minutes; later runs take seconds. `npm install` and `npm start` never download it.
 
 To add three sample trips to an empty database, run `npm run seed` once (it does nothing if trips already exist).
 
@@ -149,7 +149,7 @@ npm install
 npm run dev
 ```
 
-The app runs on http://localhost:5173. If Vite picks another port because 5173 is busy, set `CLIENT_URL` in `backend/.env` to match. To point the app at an API somewhere else, copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL`.
+The app runs on http://localhost:5173. If 5173 is busy, Vite uses the next free port (5174, ...) and the app still works. To point the app at an API somewhere else, copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL`.
 
 ### The look
 

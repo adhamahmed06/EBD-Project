@@ -5,8 +5,16 @@ const connectDB = require('./db');
 
 const app = express();
 
-// only our own front end may call the API (set CLIENT_URL in .env when it runs elsewhere)
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+// Only our own front end may call the API: any port on this computer (Vite moves
+// from 5173 to 5174 when 5173 is busy), plus CLIENT_URL from .env if it runs elsewhere.
+// Other websites are blocked.
+const isLocal = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+app.use(cors({
+  origin: (origin, callback) => {
+    const allowed = !origin || isLocal.test(origin) || origin === process.env.CLIENT_URL;
+    callback(null, allowed);
+  },
+}));
 app.use(express.json());
 
 // Health check
