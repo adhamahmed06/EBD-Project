@@ -8,6 +8,7 @@ import BookTrip from './pages/BookTrip';
 import ManageTrips from './pages/ManageTrips';
 import Wishlist from './pages/Wishlist';
 import MyBookings from './pages/MyBookings';
+import AdminBookings from './pages/AdminBookings';
 import { getUser } from './api';
 
 // Sends anyone who isn't logged in to /login (the brief requires this)
@@ -42,6 +43,11 @@ function AppRoutes({ user, setUser }) {
           <Link to="/bookings">My bookings</Link>
           <Link to="/wishlist">My wishlist</Link>
           {user.role === 'admin' && <Link to="/admin/trips">Manage trips</Link>}
+          {user.role === 'admin' && <Link to="/admin/bookings">All bookings</Link>}
+          <span style={{ marginLeft: 'auto' }}>
+            {user.name}{' '}
+            <button onClick={handleLogout}>Logout</button>
+          </span>
         </nav>
       )}
 
@@ -75,6 +81,10 @@ function AppRoutes({ user, setUser }) {
         <Route
           path="/admin/trips"
           element={<Protected user={user} adminOnly><ManageTrips /></Protected>}
+        />
+        <Route
+          path="/admin/bookings"
+          element={<Protected user={user} adminOnly><AdminBookings /></Protected>}
         />
         {/* each teammate adds their own <Route> here, e.g. /trips/:id, /bookings, /wishlist */}
         <Route path="/trips" element={<Protected user={user}><TripList /></Protected>} />

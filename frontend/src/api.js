@@ -14,7 +14,16 @@ export async function api(path, method = 'GET', body) {
     body: body ? JSON.stringify(body) : undefined,
   });
 
-  const data = await res.json();
+  // the server may send something that isn't JSON (e.g. a crash page)
+  const data = await res.json().catch(() => ({}));
+
+  // a token was sent but refused: it expired or is invalid, so log out
+  if (res.status === 401 && token) {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    window.location.href = '/login';
+  }
+
   if (!res.ok) {
     throw new Error(data.message || 'Something went wrong');
   }
