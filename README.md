@@ -135,7 +135,7 @@ The API runs on http://localhost:3000.
 | `PORT` | Optional. The port of the API, 3000 if not set |
 | `CLIENT_URL` | Optional. The address of the front end allowed to call the API, http://localhost:5173 if not set |
 
-To check the whole API, run `npm test`. It starts the server on a throwaway in-memory database, so your Atlas data is never touched.
+To check the whole API, run `npm test`. It starts the server on a throwaway in-memory database, so your Atlas data is never touched. The first run downloads a MongoDB server of a few hundred MB, once, so it takes a few minutes; later runs take seconds.
 
 To add three sample trips to an empty database, run `npm run seed` once (it does nothing if trips already exist).
 
