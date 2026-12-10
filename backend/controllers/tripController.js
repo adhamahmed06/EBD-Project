@@ -1,4 +1,7 @@
 const Trip = require('../models/Trip');
+const Review = require('../models/Review');
+const Booking = require('../models/Booking');
+const User = require('../models/User');
 
 
 const getTrips = async (req, res) => {
@@ -59,6 +62,16 @@ const deleteTrip = async (req, res) => {
     }
     const trip = await Trip.findByIdAndDelete(req.params.id);
     if (!trip) return res.status(404).json({ message: 'Trip not found' });
+
+    // clean up what pointed at the trip: its reviews and wishlist entries go,
+    // and open bookings are cancelled (kept so travelers still see what happened)
+    await Review.deleteMany({ trip: trip._id });
+    await User.updateMany({ savedTrips: trip._id }, { $pull: { savedTrips: trip._id } });
+    await Booking.updateMany(
+      { trip: trip._id, status: { $ne: 'cancelled' } },
+      { $set: { status: 'cancelled' } }
+    );
+
     res.status(200).json({ message: 'Trip deleted' });
   } catch (err) {
     res.status(500).json({ message: err.message });
