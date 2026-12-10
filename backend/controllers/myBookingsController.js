@@ -55,6 +55,11 @@ const updateBooking = async (req, res) => {
     if (travelers !== undefined) booking.travelers = Number(travelers);
     if (preferredMonth !== undefined) booking.preferredMonth = preferredMonth;
 
+    // a changed booking has to be confirmed again by an admin
+    if (booking.status === 'confirmed' && booking.isModified()) {
+      booking.status = 'pending';
+    }
+
     await booking.save(); // runs the schema checks (tier enum, travelers 1 to 12)
     res.status(200).json(await populate(booking._id));
   } catch (err) {
@@ -86,4 +91,46 @@ const cancelBooking = async (req, res) => {
   }
 };
 
-module.exports = { getMyBookings, updateBooking, cancelBooking };
+// GET /api/bookings  (admins only: every booking, newest first)
+const getAllBookings = async (req, res) => {
+  try {
+    const bookings = await Booking.find()
+      .populate('trip', 'title')
+      .populate('user', 'name email')
+      .sort({ createdAt: -1 });
+    res.status(200).json(bookings);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+// PATCH /api/bookings/:id/confirm  (admins only: pending -> confirmed)
+const confirmBooking = async (req, res) => {
+  try {
+    const booking = await Booking.findById(req.params.id);
+    if (!booking) return res.status(404).json({ message: 'Booking not found' });
+    if (booking.status !== 'pending') {
+      return res.status(400).json({ message: `A ${booking.status} booking cannot be confirmed` });
+    }
+
+    booking.status = 'confirmed';
+    await booking.save();
+    const populated = await Booking.findById(booking._id)
+      .populate('trip', 'title')
+      .populate('user', 'name email');
+    res.status(200).json(populated);
+  } catch (err) {
+    if (err.name === 'CastError') {
+      return res.status(400).json({ message: 'Invalid booking id' });
+    }
+    res.status(500).json({ message: err.message });
+  }
+};
+
+module.exports = {
+  getMyBookings,
+  updateBooking,
+  cancelBooking,
+  getAllBookings,
+  confirmBooking,
+};
