@@ -40,7 +40,7 @@ function AppRoutes({ user, setUser }) {
         <div className="ll-header-inner">
           <Link to="/" className="ll-brand">
             <Logo size={40} />
-            Liberty &amp; Lotus
+            <span id="project-name">Liberty &amp; Lotus</span>
           </Link>
 
           {user && (
