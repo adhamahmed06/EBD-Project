@@ -81,11 +81,11 @@ const tripSchema = new mongoose.Schema({
     title: String,
     description: String,
   }],
-  tiers: [{ type: String, enum: ['standard', 'deluxe', 'luxury'] }],
+  tiers: [{ type: String, enum: ['standard', 'deluxe', 'luxury'] }],      // at least one
   departureRegions: [{
     type: String,
     enum: ['Northeast', 'Southeast', 'Midwest', 'Southwest', 'West Coast'],
-  }],
+  }],                                                                      // at least one
   active: { type: Boolean, default: true },
 });
 ```
@@ -99,7 +99,7 @@ const bookingSchema = new mongoose.Schema({
   tier: { type: String, enum: ['standard', 'deluxe', 'luxury'], required: true },
   travelers: { type: Number, min: 1, max: 12, default: 1 },
   departureRegion: { type: String, required: true },
-  preferredMonth: { type: String, required: true },
+  preferredMonth: { type: String, enum: ['January', /* ... */ 'December'], required: true },
   status: { type: String, enum: ['pending', 'confirmed', 'cancelled'], default: 'pending' },
 }, { timestamps: true });
 ```
@@ -132,6 +132,10 @@ The API runs on http://localhost:3000.
 |---|---|
 | `MONGODB_URI` | The connection string of your MongoDB Atlas database |
 | `JWT_SECRET` | Any long random text, used to sign login tokens |
+| `PORT` | Optional. The port of the API, 3000 if not set |
+| `CLIENT_URL` | Optional. The address of the front end allowed to call the API, http://localhost:5173 if not set |
+
+To check the whole API, run `npm test`. It starts the server on a throwaway in-memory database, so your Atlas data is never touched.
 
 To add three sample trips to an empty database, run `npm run seed` once (it does nothing if trips already exist).
 
@@ -145,4 +149,8 @@ npm install
 npm run dev
 ```
 
-The app runs on http://localhost:5173.
+The app runs on http://localhost:5173. If Vite picks another port because 5173 is busy, set `CLIENT_URL` in `backend/.env` to match. To point the app at an API somewhere else, copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL`.
+
+### The look
+
+The colours tell the Liberty & Lotus story: liberty navy and the star for America, pharaoh gold and the lotus for Egypt, and Nile teal for the river that connects them on every trip. They all live as variables at the top of `frontend/src/index.css`. Pages use the shared `ll-` classes from that file.
