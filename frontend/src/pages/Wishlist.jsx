@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api';
 
 // Use case 6: Save trips to a wishlist
@@ -40,7 +41,7 @@ function Wishlist() {
 
       {saved.map((trip) => (
         <div key={trip._id} style={cardStyle}>
-          <b>{trip.title}</b> · {trip.durationDays} days
+          <Link to={`/trips/${trip._id}`}><b>{trip.title}</b></Link> · {trip.durationDays} days
           <p>{trip.summary}</p>
           <button onClick={() => toggleHeart(trip._id)}>Remove from wishlist</button>
         </div>
@@ -58,7 +59,7 @@ function Wishlist() {
             >
               {isSaved(trip._id) ? '♥' : '♡'}
             </button>
-            <b>{trip.title}</b> · {trip.durationDays} days
+            <Link to={`/trips/${trip._id}`}><b>{trip.title}</b></Link> · {trip.durationDays} days
             <p>{trip.summary}</p>
           </div>
         ))}

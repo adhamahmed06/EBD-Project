@@ -90,7 +90,7 @@ function AppRoutes({ user, setUser }) {
         <Route path="/trips" element={<Protected user={user}><TripList /></Protected>} />
         <Route path="/trips/:id" element={<Protected user={user}><BookTrip /></Protected>} />
         <Route path="/bookings" element={<Protected user={user}><MyBookings /></Protected>} />
-        <Route path="/wishlist"element={<Protected user={user}><Wishlist /></Protected>} />
+        <Route path="/wishlist" element={<Protected user={user}><Wishlist /></Protected>} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </div>
