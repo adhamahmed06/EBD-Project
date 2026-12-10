@@ -19,6 +19,10 @@ const createBooking = async (req, res) => {
       return res.status(404).json({ message: 'Trip not found' });
     }
 
+    if (foundTrip.active === false) {
+      return res.status(400).json({ message: 'This trip is not available for booking' });
+    }
+
     if (foundTrip.tiers && foundTrip.tiers.length > 0 && !foundTrip.tiers.includes(tier)) {
       return res.status(400).json({ message: 'Selected tier is not available for this trip' });
     }

@@ -6,7 +6,9 @@ import './ReviewSection.css';
 const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
 
 // Use case 5: Write a review (also edit and delete; admins can delete any review)
-function ReviewSection({ tripId }) {
+// Connected to use case 3 (Raouf): only travelers with a booking on this trip can review it.
+// bookingId changes when a new booking is made on the trip page, so we check again.
+function ReviewSection({ tripId, bookingId }) {
   const user = getUser();
   const myId = user ? user._id || user.id : null;
   const [reviews, setReviews] = useState([]);
@@ -14,13 +16,25 @@ function ReviewSection({ tripId }) {
   const [comment, setComment] = useState('');
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState('');
+  const [hasBooked, setHasBooked] = useState(false);
+  const [reload, setReload] = useState(0); // bump it to load the reviews again
 
-  const loadReviews = () =>
-    api(`/reviews/trip/${tripId}`).then(setReviews).catch((err) => setError(err.message));
+  const loadReviews = () => setReload((n) => n + 1);
 
   useEffect(() => {
-    loadReviews();
-  }, [tripId]);
+    api(`/reviews/trip/${tripId}`).then(setReviews).catch((err) => setError(err.message));
+  }, [tripId, reload]);
+
+  // same rule as the server: a booking on this trip that is not cancelled
+  const loggedIn = Boolean(user);
+  useEffect(() => {
+    if (!loggedIn) return;
+    api('/bookings/mine')
+      .then((list) =>
+        setHasBooked(list.some((b) => b.trip?._id === tripId && b.status !== 'cancelled'))
+      )
+      .catch(() => setHasBooked(false));
+  }, [tripId, bookingId, loggedIn]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -61,6 +75,9 @@ function ReviewSection({ tripId }) {
       setError(err.message);
     }
   };
+
+  // the server allows one review per traveler per trip
+  const alreadyReviewed = reviews.some((r) => myId && r.user && r.user._id === myId);
 
   const average = reviews.length
     ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
@@ -106,7 +123,11 @@ function ReviewSection({ tripId }) {
         );
       })}
 
-      {user && (
+      {user && !hasBooked && !editingId && (
+        <p className="ll-empty">Book this trip to write a review.</p>
+      )}
+
+      {user && (editingId || (hasBooked && !alreadyReviewed)) && (
         <form onSubmit={handleSubmit} className="ll-form">
           <h4>{editingId ? 'Edit your review' : 'Write a review'}</h4>
           <label htmlFor="ll-rating">Rating</label>

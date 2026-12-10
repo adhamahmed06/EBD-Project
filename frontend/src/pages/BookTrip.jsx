@@ -91,8 +91,13 @@ function BookTrip() {
           <p>Departure region: {booking.departureRegion}</p>
           <p>Preferred month: {booking.preferredMonth}</p>
           <Link to="/trips">Book another trip</Link>
+          {' · '}
+          <Link to="/bookings">My bookings</Link>
         </div>
       )}
+
+      {/* Use case 5 (Hady): after booking, the traveler can review the trip right away */}
+      {booking && trip && <ReviewSection tripId={trip._id} bookingId={booking._id} />}
 
       {/* Trip details and form */}
       {!booking && trip && (
@@ -155,8 +160,12 @@ function BookTrip() {
               ))}
             </select>
 
+            {!trip.active && (
+              <p style={{ color: 'crimson' }}>This trip is not available for booking right now.</p>
+            )}
+
             <div style={{ marginTop: 16 }}>
-              <button onClick={confirmBooking} disabled={submitting}>
+              <button onClick={confirmBooking} disabled={submitting || !trip.active}>
                 {submitting ? 'Booking...' : 'Confirm booking'}
               </button>
             </div>
