@@ -28,7 +28,7 @@ function Login({ onSuccess }) {
 
   return (
     <div className="ll-card">
-      <h2>Welcome back!</h2>
+      <h2>Welcome Back!</h2>
 
       <form onSubmit={handleSubmit}>
         <input
@@ -51,7 +51,7 @@ function Login({ onSuccess }) {
 
         {error && <p className="ll-error">{error}</p>}
 
-        <button type="submit" className="ll-btn ll-btn-primary">
+        <button type="submit" className="ll-btn ll-btn-gold">
           Login
         </button>
       </form>

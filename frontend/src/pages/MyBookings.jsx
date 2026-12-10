@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
+import { cap } from '../format';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -71,13 +72,13 @@ function MyBookings() {
 
   return (
     <div className="ll-page">
-      <h2>My bookings</h2>
+      <h2>My Bookings</h2>
 
       {loading && <p className="ll-empty">Loading bookings...</p>}
       {error && <p className="ll-error">{error}</p>}
       {!loading && bookings.length === 0 && (
         <p className="ll-empty">
-          You have no bookings yet. <Link to="/trips">Book a trip</Link>
+          You have no bookings yet. <Link to="/trips">Book a Trip</Link>
         </p>
       )}
 
@@ -103,21 +104,21 @@ function MyBookings() {
             {!editing && (
               <>
                 <div className="ll-tags">
-                  <span className="ll-tag ll-tag-gold">{booking.tier}</span>
+                  <span className="ll-tag ll-tag-gold">{cap(booking.tier)}</span>
                   <span className="ll-tag">
-                    {booking.travelers} {booking.travelers === 1 ? 'traveler' : 'travelers'}
+                    {booking.travelers} {booking.travelers === 1 ? 'Traveler' : 'Travelers'}
                   </span>
-                  <span className="ll-tag">from {booking.departureRegion}</span>
+                  <span className="ll-tag">From {booking.departureRegion}</span>
                   <span className="ll-tag">{booking.preferredMonth}</span>
                 </div>
 
                 {!cancelled && (
                   <div className="ll-actions">
                     <button className="ll-btn ll-btn-primary" onClick={() => startEdit(booking)}>
-                      Change booking
+                      Change Booking
                     </button>
                     <button className="ll-btn ll-btn-danger" onClick={() => cancelBooking(booking)}>
-                      Cancel booking
+                      Cancel Booking
                     </button>
                   </div>
                 )}
@@ -133,11 +134,11 @@ function MyBookings() {
                   onChange={(e) => setForm({ ...form, tier: e.target.value })}
                 >
                   {tiers.map((t) => (
-                    <option key={t} value={t}>{t}</option>
+                    <option key={t} value={t}>{cap(t)}</option>
                   ))}
                 </select>
 
-                <label className="ll-label">Number of travelers (1 to 12)</label>
+                <label className="ll-label">Number of Travelers (1 to 12)</label>
                 <input
                   className="ll-field"
                   type="number"
@@ -147,7 +148,7 @@ function MyBookings() {
                   onChange={(e) => setForm({ ...form, travelers: e.target.value })}
                 />
 
-                <label className="ll-label">Preferred month</label>
+                <label className="ll-label">Preferred Month</label>
                 <select
                   className="ll-field"
                   value={form.preferredMonth}
@@ -158,14 +159,14 @@ function MyBookings() {
                   ))}
                 </select>
 
-                <p className="ll-meta">Departure region: {booking.departureRegion}</p>
+                <p className="ll-meta">Departure Region: {booking.departureRegion}</p>
                 {booking.status === 'confirmed' && (
                   <p className="ll-meta">Changing a confirmed booking sends it back to pending.</p>
                 )}
 
                 <div className="ll-actions">
                   <button className="ll-btn ll-btn-primary" onClick={saveEdit} disabled={saving}>
-                    {saving ? 'Saving...' : 'Save changes'}
+                    {saving ? 'Saving...' : 'Save Changes'}
                   </button>
                   <button className="ll-btn" onClick={() => setEditingId(null)} disabled={saving}>
                     Back

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
+import { cap } from '../format';
 
 // Use case 3, first screen: the list of trips a traveler can book
 function TripList() {
@@ -25,7 +26,7 @@ function TripList() {
 
   return (
     <div className="ll-page">
-      <h2>Book a trip</h2>
+      <h2>Book a Trip</h2>
 
       {error && <p className="ll-error">{error}</p>}
       {loading && <p className="ll-empty">Loading trips...</p>}
@@ -36,12 +37,12 @@ function TripList() {
           <h3>{trip.title}</h3>
           <p>{trip.summary}</p>
           <div className="ll-tags">
-            <span className="ll-tag ll-tag-gold">{trip.durationDays} days</span>
+            <span className="ll-tag ll-tag-gold">{trip.durationDays} Days</span>
             {trip.tiers.map((t) => (
-              <span key={t} className="ll-tag">{t}</span>
+              <span key={t} className="ll-tag">{cap(t)}</span>
             ))}
           </div>
-          <Link to={`/trips/${trip._id}`} className="ll-btn ll-btn-primary">View trip and book</Link>
+          <Link to={`/trips/${trip._id}`} className="ll-btn ll-btn-primary">View Trip and Book</Link>
         </div>
       ))}
     </div>

@@ -203,64 +203,130 @@ a:hover {
   background: var(--ll-gold-soft);
 }
 
-/* ---------- buttons ---------- */
+/* ---------- buttons ----------
+   Serif capitals, wide letter spacing and a gold frame, like an engraved invitation.
+   On hover a soft light passes across the button and it lifts a little. */
 
 .ll-btn {
-  display: inline-block;
-  border-radius: 8px;
-  border: 1px solid var(--ll-border);
-  padding: 7px 16px;
-  cursor: pointer;
-  background: #fff;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: 4px;
+  border: 1px solid var(--ll-gold);
+  background: var(--ll-papyrus);
   color: var(--ll-navy);
-  font: inherit;
+  font-family: var(--ll-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20, 33, 61, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+/* the passing light */
+.ll-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
 }
 
 .ll-btn:hover {
-  border-color: var(--ll-gold);
-}
-
-.ll-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.ll-btn-primary {
-  background: var(--ll-navy);
-  border-color: var(--ll-gold);
-  color: #fff;
-}
-
-.ll-btn-primary:hover {
-  background: var(--ll-navy-soft);
-  color: #fff;
-}
-
-.ll-btn-gold {
-  background: var(--ll-gold);
-  border-color: var(--ll-gold);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(20, 33, 61, 0.2);
   color: var(--ll-navy);
 }
 
+.ll-btn:hover::after {
+  left: 130%;
+}
+
+.ll-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(20, 33, 61, 0.12);
+}
+
+.ll-btn:focus-visible {
+  outline: 2px solid var(--ll-gold);
+  outline-offset: 2px;
+}
+
+.ll-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.ll-btn:disabled::after {
+  display: none;
+}
+
+/* navy with gold lettering and a fine inner gold line */
+.ll-btn-primary {
+  background: linear-gradient(180deg, var(--ll-navy-soft) 0%, var(--ll-navy) 100%);
+  color: var(--ll-gold-soft);
+  box-shadow: inset 0 0 0 2px var(--ll-navy), inset 0 0 0 3px rgba(212, 167, 58, 0.55),
+    0 1px 2px rgba(20, 33, 61, 0.2);
+}
+
+.ll-btn-primary:hover {
+  color: #fff;
+  box-shadow: inset 0 0 0 2px var(--ll-navy), inset 0 0 0 3px var(--ll-gold),
+    0 6px 16px rgba(20, 33, 61, 0.28);
+}
+
+/* polished gold, for the most important action on a page */
+.ll-btn-gold {
+  background: linear-gradient(135deg, #f6e7b0 0%, #d4a73a 38%, #b8892a 62%, #f0d68a 100%);
+  border-color: #b8892a;
+  color: var(--ll-navy);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.ll-btn-gold:hover {
+  color: var(--ll-navy);
+  box-shadow: 0 6px 18px rgba(184, 137, 42, 0.4);
+}
+
 .ll-btn-danger {
-  color: var(--ll-red);
+  background: transparent;
   border-color: var(--ll-red);
+  color: var(--ll-red);
+}
+
+.ll-btn-danger:hover {
+  background: var(--ll-red);
+  color: #fff;
 }
 
 .ll-btn-header {
   background: transparent;
-  border-color: var(--ll-gold);
   color: var(--ll-gold);
-  padding: 4px 12px;
+  padding: 6px 16px;
+  box-shadow: none;
 }
 
 .ll-btn-header:hover {
-  background: var(--ll-gold);
+  background: linear-gradient(135deg, #f6e7b0 0%, #d4a73a 45%, #b8892a 100%);
   color: var(--ll-navy);
 }
 
 .ll-actions {
+
   display: flex;
   flex-wrap: wrap;
   gap: 8px;

@@ -42,18 +42,18 @@ function Wishlist() {
             <span className="ll-heart">♥</span>
             <Link to={`/trips/${trip._id}`}>{trip.title}</Link>
           </h3>
-          <p className="ll-meta">{trip.durationDays} days</p>
+          <p className="ll-meta">{trip.durationDays} Days</p>
           <p>{trip.summary}</p>
           <div className="ll-actions">
-            <Link to={`/trips/${trip._id}`} className="ll-btn ll-btn-primary">View trip and book</Link>
+            <Link to={`/trips/${trip._id}`} className="ll-btn ll-btn-primary">View Trip and Book</Link>
             <button className="ll-btn ll-btn-danger" onClick={() => toggleHeart(trip._id)}>
-              Remove from wishlist
+              Remove from Wishlist
             </button>
           </div>
         </div>
       ))}
 
-      <h2 style={{ marginTop: 36 }}>Browse trips</h2>
+      <h2 style={{ marginTop: 36 }}>Browse Trips</h2>
       {trips
         .filter((trip) => trip.active)
         .map((trip) => (
@@ -68,7 +68,7 @@ function Wishlist() {
               </button>
               <Link to={`/trips/${trip._id}`}>{trip.title}</Link>
             </h3>
-            <p className="ll-meta">{trip.durationDays} days</p>
+            <p className="ll-meta">{trip.durationDays} Days</p>
             <p>{trip.summary}</p>
           </div>
         ))}

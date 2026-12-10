@@ -47,11 +47,11 @@ function AppRoutes({ user, setUser }) {
             <nav className="ll-nav">
               <NavLink to="/" end>Home</NavLink>
               {/* each teammate adds one <NavLink> for their own page here */}
-              <NavLink to="/trips">Book a trip</NavLink>
-              <NavLink to="/bookings">My bookings</NavLink>
-              <NavLink to="/wishlist">My wishlist</NavLink>
-              {user.role === 'admin' && <NavLink to="/admin/trips">Manage trips</NavLink>}
-              {user.role === 'admin' && <NavLink to="/admin/bookings">All bookings</NavLink>}
+              <NavLink to="/trips">Book a Trip</NavLink>
+              <NavLink to="/bookings">My Bookings</NavLink>
+              <NavLink to="/wishlist">My Wishlist</NavLink>
+              {user.role === 'admin' && <NavLink to="/admin/trips">Manage Trips</NavLink>}
+              {user.role === 'admin' && <NavLink to="/admin/bookings">All Bookings</NavLink>}
             </nav>
           )}
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, getUser } from '../api';
+import { cap } from '../format';
 
 
 const TIERS = ['standard', 'deluxe', 'luxury'];
@@ -119,10 +120,10 @@ function ManageTrips() {
 
   return (
     <div className="ll-page">
-      <h2>Manage trips</h2>
+      <h2>Manage Trips</h2>
 
       <form onSubmit={handleSubmit} className="ll-card ll-card-nile">
-        <h3>{editingId ? 'Edit trip' : 'New trip'}</h3>
+        <h3>{editingId ? 'Edit Trip' : 'New Trip'}</h3>
 
         <label className="ll-label">Title</label>
         <input className="ll-field ll-field-full" placeholder="Title" value={title}
@@ -132,21 +133,21 @@ function ManageTrips() {
         <textarea className="ll-field ll-field-full" placeholder="Summary" value={summary}
           onChange={(e) => setSummary(e.target.value)} />
 
-        <label className="ll-label">Duration (days)</label>
+        <label className="ll-label">Duration (Days)</label>
         <input className="ll-field" style={{ maxWidth: 120 }} type="number" min="1" value={durationDays}
           onChange={(e) => setDurationDays(e.target.value)} />
 
-        <label className="ll-label">Tiers offered</label>
+        <label className="ll-label">Tiers Offered</label>
         <div className="ll-checks">
           {TIERS.map((t) => (
             <label key={t}>
               <input type="checkbox" checked={tiers.includes(t)}
-                onChange={() => toggle(tiers, setTiers, t)} /> {t}
+                onChange={() => toggle(tiers, setTiers, t)} /> {cap(t)}
             </label>
           ))}
         </div>
 
-        <label className="ll-label">Departure regions</label>
+        <label className="ll-label">Departure Regions</label>
         <div className="ll-checks">
           {REGIONS.map((r) => (
             <label key={r}>
@@ -161,7 +162,7 @@ function ManageTrips() {
           <div key={i} className="ll-checks" style={{ marginBottom: 8, alignItems: 'center' }}>
             <input className="ll-field" type="number" style={{ width: 70 }} value={d.day}
               onChange={(e) => changeDay(i, 'day', e.target.value)} />
-            <input className="ll-field" style={{ width: 180 }} placeholder="Day title" value={d.title}
+            <input className="ll-field" style={{ width: 180 }} placeholder="Day Title" value={d.title}
               onChange={(e) => changeDay(i, 'title', e.target.value)} />
             <input className="ll-field" style={{ flex: 1, minWidth: 200 }} placeholder="Description"
               value={d.description}
@@ -171,7 +172,7 @@ function ManageTrips() {
             </button>
           </div>
         ))}
-        <button type="button" className="ll-btn" onClick={addDay}>+ Add day</button>
+        <button type="button" className="ll-btn" onClick={addDay}>+ Add Day</button>
 
         <p>
           <label>
@@ -184,7 +185,7 @@ function ManageTrips() {
 
         <div className="ll-actions">
           <button type="submit" className="ll-btn ll-btn-primary">
-            {editingId ? 'Save changes' : 'Create trip'}
+            {editingId ? 'Save Changes' : 'Create Trip'}
           </button>
           {editingId && <button type="button" className="ll-btn" onClick={clearForm}>Cancel</button>}
         </div>
@@ -193,13 +194,13 @@ function ManageTrips() {
       <h3 style={{ marginTop: 32 }}>All trips ({trips.length})</h3>
       {trips.map((trip) => (
         <div key={trip._id} className={`ll-card${trip.active ? '' : ' ll-faded'}`}>
-          <h3>{trip.title} {!trip.active && <span className="ll-meta">(inactive)</span>}</h3>
+          <h3>{trip.title} {!trip.active && <span className="ll-meta">(Inactive)</span>}</h3>
           <p>{trip.summary}</p>
           <div className="ll-tags">
-            <span className="ll-tag ll-tag-gold">{trip.durationDays} days</span>
-            <span className="ll-tag ll-tag-gold">{trip.itinerary.length} itinerary days</span>
-            {trip.tiers.map((t) => <span key={t} className="ll-tag">{t}</span>)}
-            {trip.departureRegions.map((r) => <span key={r} className="ll-tag">from {r}</span>)}
+            <span className="ll-tag ll-tag-gold">{trip.durationDays} Days</span>
+            <span className="ll-tag ll-tag-gold">{trip.itinerary.length} Itinerary Days</span>
+            {trip.tiers.map((t) => <span key={t} className="ll-tag">{cap(t)}</span>)}
+            {trip.departureRegions.map((r) => <span key={r} className="ll-tag">From {r}</span>)}
           </div>
           <div className="ll-actions">
             <button className="ll-btn ll-btn-primary" onClick={() => startEdit(trip)}>Edit</button>

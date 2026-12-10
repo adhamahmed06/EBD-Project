@@ -22,7 +22,7 @@ function Register({ onSuccess }) {
 
   return (
     <div className="ll-card">
-      <h2>Create your account</h2>
+      <h2>Create Your Account</h2>
       <form onSubmit={handleSubmit}>
         <input className="ll-field" placeholder="Name" required value={name}
           onChange={(e) => setName(e.target.value)} />
@@ -32,7 +32,7 @@ function Register({ onSuccess }) {
           required minLength={6} value={password}
           onChange={(e) => setPassword(e.target.value)} />
         {error && <p className="ll-error">{error}</p>}
-        <button type="submit" className="ll-btn ll-btn-primary">Register</button>
+        <button type="submit" className="ll-btn ll-btn-gold">Register</button>
       </form>
     </div>
   );

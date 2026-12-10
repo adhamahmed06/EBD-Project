@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api } from '../api';
+import { cap } from '../format';
 import ReviewSection from '../components/ReviewSection';
 
 const MONTHS = [
@@ -69,7 +70,7 @@ function BookTrip() {
 
   return (
     <div className="ll-page">
-      <Link to="/trips">← Back to trips</Link>
+      <Link to="/trips">← Back to Trips</Link>
 
       {loading && <p className="ll-empty">Loading trip...</p>}
       {error && <p className="ll-error">{error}</p>}
@@ -77,18 +78,18 @@ function BookTrip() {
       {/* Confirmation */}
       {booking && (
         <div className="ll-card ll-card-nile" style={{ marginTop: 16 }}>
-          <h3>Booking received</h3>
+          <h3>Booking Received</h3>
           <p>
             Status: <span className={`ll-status ll-status-${booking.status}`}>{booking.status}</span>
           </p>
           <p>Trip: {booking.trip.title}</p>
-          <p>Tier: {booking.tier}</p>
+          <p>Tier: {cap(booking.tier)}</p>
           <p>Travelers: {booking.travelers}</p>
           <p>Departure region: {booking.departureRegion}</p>
           <p>Preferred month: {booking.preferredMonth}</p>
           <div className="ll-actions">
-            <Link to="/bookings" className="ll-btn ll-btn-primary">My bookings</Link>
-            <Link to="/trips" className="ll-btn">Book another trip</Link>
+            <Link to="/bookings" className="ll-btn ll-btn-primary">My Bookings</Link>
+            <Link to="/trips" className="ll-btn">Book Another Trip</Link>
           </div>
         </div>
       )}
@@ -102,9 +103,9 @@ function BookTrip() {
           <h2>{trip.title}</h2>
           <p>{trip.summary}</p>
           <div className="ll-tags">
-            <span className="ll-tag ll-tag-gold">{trip.durationDays} days</span>
+            <span className="ll-tag ll-tag-gold">{trip.durationDays} Days</span>
             {trip.departureRegions.map((r) => (
-              <span key={r} className="ll-tag">from {r}</span>
+              <span key={r} className="ll-tag">From {r}</span>
             ))}
           </div>
 
@@ -121,17 +122,17 @@ function BookTrip() {
           <ReviewSection tripId={trip._id} />
 
           <div className="ll-card ll-card-nile">
-            <h3>Your booking</h3>
+            <h3>Your Booking</h3>
 
             <label className="ll-label">Tier</label>
             <select className="ll-field" value={tier} onChange={(e) => setTier(e.target.value)}>
-              <option value="">Choose a tier</option>
+              <option value="">Choose a Tier</option>
               {trip.tiers.map((t) => (
-                <option key={t} value={t}>{t}</option>
+                <option key={t} value={t}>{cap(t)}</option>
               ))}
             </select>
 
-            <label className="ll-label">Number of travelers (1 to 12)</label>
+            <label className="ll-label">Number of Travelers (1 to 12)</label>
             <input
               className="ll-field"
               type="number"
@@ -141,25 +142,25 @@ function BookTrip() {
               onChange={(e) => setTravelers(e.target.value)}
             />
 
-            <label className="ll-label">Departure region</label>
+            <label className="ll-label">Departure Region</label>
             <select
               className="ll-field"
               value={departureRegion}
               onChange={(e) => setDepartureRegion(e.target.value)}
             >
-              <option value="">Choose a region</option>
+              <option value="">Choose a Region</option>
               {trip.departureRegions.map((r) => (
                 <option key={r} value={r}>{r}</option>
               ))}
             </select>
 
-            <label className="ll-label">Preferred month</label>
+            <label className="ll-label">Preferred Month</label>
             <select
               className="ll-field"
               value={preferredMonth}
               onChange={(e) => setPreferredMonth(e.target.value)}
             >
-              <option value="">Choose a month</option>
+              <option value="">Choose a Month</option>
               {MONTHS.map((m) => (
                 <option key={m} value={m}>{m}</option>
               ))}
@@ -173,11 +174,11 @@ function BookTrip() {
 
             <div className="ll-actions">
               <button
-                className="ll-btn ll-btn-primary"
+                className="ll-btn ll-btn-gold"
                 onClick={confirmBooking}
                 disabled={submitting || !trip.active}
               >
-                {submitting ? 'Booking...' : 'Confirm booking'}
+                {submitting ? 'Booking...' : 'Confirm Booking'}
               </button>
             </div>
           </div>

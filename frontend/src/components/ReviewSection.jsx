@@ -129,14 +129,14 @@ function ReviewSection({ tripId, bookingId }) {
 
       {user && (editingId || (hasBooked && !alreadyReviewed)) && (
         <form onSubmit={handleSubmit} className="ll-form">
-          <h4>{editingId ? 'Edit your review' : 'Write a review'}</h4>
+          <h4>{editingId ? 'Edit Your Review' : 'Write a Review'}</h4>
           <label htmlFor="ll-rating">Rating</label>
           <select id="ll-rating" value={rating} onChange={(e) => setRating(e.target.value)}>
             {[5, 4, 3, 2, 1].map((n) => (
               <option key={n} value={n}>{n} - {stars(n)}</option>
             ))}
           </select>
-          <label htmlFor="ll-comment">Your comment</label>
+          <label htmlFor="ll-comment">Your Comment</label>
           <textarea
             id="ll-comment"
             placeholder="Tell other travelers about the trip"
@@ -145,7 +145,7 @@ function ReviewSection({ tripId, bookingId }) {
           />
           <div className="ll-review-actions">
             <button type="submit" className="ll-btn ll-btn-primary">
-              {editingId ? 'Save review' : 'Post review'}
+              {editingId ? 'Save Review' : 'Post Review'}
             </button>
             {editingId && (
               <button type="button" className="ll-btn" onClick={cancelEdit}>Cancel</button>

@@ -21,25 +21,25 @@ function Home() {
 
       <div className="ll-feature-grid">
         <Link to="/trips" className="ll-card ll-feature">
-          <b>Book a trip</b>
+          <b>Book a Trip</b>
           <p>Browse our Egypt trips, read reviews and book your spot.</p>
         </Link>
         <Link to="/bookings" className="ll-card ll-feature ll-card-nile">
-          <b>My bookings</b>
+          <b>My Bookings</b>
           <p>See your bookings, change them or cancel them.</p>
         </Link>
         <Link to="/wishlist" className="ll-card ll-feature">
-          <b>My wishlist</b>
+          <b>My Wishlist</b>
           <p>The trips you saved with a heart.</p>
         </Link>
         {user?.role === 'admin' && (
           <>
             <Link to="/admin/trips" className="ll-card ll-feature ll-card-nile">
-              <b>Manage trips</b>
+              <b>Manage Trips</b>
               <p>Create, edit or delete trips.</p>
             </Link>
             <Link to="/admin/bookings" className="ll-card ll-feature">
-              <b>All bookings</b>
+              <b>All Bookings</b>
               <p>See every booking and confirm pending ones.</p>
             </Link>
           </>
