@@ -1,0 +1,6 @@
+# Store every text file with LF line endings, whatever each teammate's OS uses.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
