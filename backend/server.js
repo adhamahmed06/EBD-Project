@@ -5,7 +5,8 @@ const connectDB = require('./db');
 
 const app = express();
 
-app.use(cors());
+// only our own front end may call the API (set CLIENT_URL in .env when it runs elsewhere)
+app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 app.use(express.json());
 
 // Health check
@@ -43,6 +44,7 @@ app.use('/api/wishlist', wishlistRoutes);
 
 connectDB();
 
-app.listen(3000, () => {
-  console.log('API running on http://localhost:3000');
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`API running on http://localhost:${PORT}`);
 });
