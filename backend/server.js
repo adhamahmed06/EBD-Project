@@ -26,6 +26,8 @@ const bookingRoutes = require('./routes/bookingRoutes');
 app.use('/api/bookings', bookingRoutes);
 
 // --- Use case 4: change or cancel a booking ---
+const myBookingsRoutes = require('./routes/myBookingsRoutes');
+app.use('/api/bookings', myBookingsRoutes);
 
 
 // --- Use case 5: reviews ---
