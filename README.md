@@ -133,7 +133,9 @@ The API runs on http://localhost:3000.
 | `MONGODB_URI` | The connection string of your MongoDB Atlas database |
 | `JWT_SECRET` | Any long random text, used to sign login tokens |
 
-New accounts are travelers. To test use case 2 (Manage trips), register an account, set its `role` to `admin` in the `users` collection in MongoDB Atlas, then log out and log in again.
+To add three sample trips to an empty database, run `npm run seed` once (it does nothing if trips already exist).
+
+New accounts are travelers. To test use case 2 (Manage trips), register an account, set its `role` to `admin` in the `users` collection in MongoDB Atlas, then log out and log in again. Admins also get an "All bookings" page where they can confirm pending bookings. A traveler who changes a confirmed booking sends it back to pending.
 
 ### Front end
 
